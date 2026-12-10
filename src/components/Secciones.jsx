@@ -4,7 +4,7 @@ import {
   Clock, Send, ShieldCheck, FileText, BadgeCheck,
   Wrench, ClipboardCheck, ArrowRight, Store, Building2, Car, Camera, Tag, Link2, Disc, CalendarClock, BatteryCharging,
 } from 'lucide-react';
-import { NEGOCIO, waLink, HERO_VIDEO, FAQ, COLABORACION } from '../data/negocio';
+import { waLink, HERO_VIDEO, FAQ, COLABORACION } from '../data/negocio';
 import Pendiente from './Pendiente';
 import IconoWhatsApp from './IconoWhatsApp';
 import { reduceMovimiento } from '../lib/scrollSuave';
@@ -53,7 +53,6 @@ export function Hero() {
         <ul className="hero__datos hero__anim">
           <li><BadgeCheck size={18} aria-hidden="true" /> Firmada por ingeniero colegiado</li>
           <li><Send size={18} aria-hidden="true" /> Enviada a la ITV que elijas</li>
-          <li><IconoWhatsApp size={18} /> <a href={waLink()} target="_blank" rel="noopener">{NEGOCIO.telefono}</a></li>
         </ul>
       </div>
     </section>
