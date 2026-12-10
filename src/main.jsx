@@ -9,7 +9,7 @@ import { NEGOCIO } from './data/negocio';
 import { iniciarScrollSuave, reduceMovimiento } from './lib/scrollSuave';
 import { BannerBorrador, Cabecera, Pie, WhatsAppFlotante } from './components/Comun';
 import { Hero, Ventajas, FichaReducida, QueEnviar, ProcesoHomologacion, Preguntas } from './components/Secciones';
-import HomologacionPorPiezas from './components/HomologacionPorPiezas';
+import SelectorReformas from './components/SelectorReformas';
 import Pedido from './components/Pedido';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -51,7 +51,7 @@ function App() {
         <Ventajas />
         <FichaReducida />
         <QueEnviar />
-        <HomologacionPorPiezas />
+        <SelectorReformas />
         <ProcesoHomologacion />
         <Preguntas />
         <Pedido />

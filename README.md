@@ -6,7 +6,7 @@ Fichas técnicas reducidas y homologaciones de vehículos. El briefing del negoc
 
 ## Tecnología
 
-Vite + React, GSAP con ScrollTrigger (sección interactiva de reformas), Lenis (scroll suave) y lucide-react (iconos). Paleta: Dark Teal #0F4C5C (primario), Soft Apricot #FFDAB9 (secundario), Golden Apricot #E78C3C (acento), Onyx #151615 y Platinum #E9EDF0. Tipografías Inter Tight + Instrument Serif cursiva, alojadas en la propia web (sin llamadas a Google).
+Vite + React, GSAP con ScrollTrigger (animaciones al hacer scroll), Lenis (scroll suave), lucide-react (iconos) y simple-icons (logo de WhatsApp). Paleta: Dark Teal #0F4C5C (primario), Soft Apricot #FFDAB9 (secundario), Golden Apricot #E78C3C (acento), Onyx #151615 y Platinum #E9EDF0. Tipografías Inter Tight + Instrument Serif cursiva, alojadas en la propia web (sin llamadas a Google).
 
 ```bash
 npm install
@@ -19,7 +19,7 @@ npm run build    # genera la web estática en dist/
 ```
 index.html, aviso-legal/, privacidad/, cookies/   Páginas (HTML de entrada)
 src/data/negocio.js       Datos del negocio (teléfono, NIF, foto, vídeo…). Lo que vale null sale como [PENDIENTE]
-src/data/vehiculos.js     Reformas por tipo de vehículo de la sección interactiva
+src/data/reformas.js      Reformas por tipo de vehículo (selector de homologaciones)
 src/components/           Secciones de la web
 src/legal.jsx             Aviso legal, privacidad y cookies
 public/                   Archivos estáticos (favicon; aquí irán vídeo, fotos y logo)

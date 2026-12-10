@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Mail, Upload, Clock, ArrowRight, ArrowLeft, FileText, Wrench } from 'lucide-react';
 import { NEGOCIO, waLink } from '../data/negocio';
 import Pendiente from './Pendiente';
@@ -44,8 +44,20 @@ export default function Pedido() {
   const [enganche, setEnganche] = useState('no');
   const [resumen, setResumen] = useState({});
   const [aviso, setAviso] = useState('');
+  const [prefill, setPrefill] = useState(null);
   const form = useRef(null);
   const ficha = servicio === 'ficha';
+
+  // El selector de reformas puede rellenar el pedido con el vehículo y las reformas marcadas.
+  useEffect(() => {
+    const alRecibir = (e) => {
+      setServicio('reforma');
+      setPaso(0);
+      setPrefill({ ...e.detail, n: Date.now() });
+    };
+    window.addEventListener('prefill-reforma', alRecibir);
+    return () => window.removeEventListener('prefill-reforma', alRecibir);
+  }, []);
 
   const pasoValido = () => {
     const actual = form.current.querySelector(`fieldset[data-paso="${paso}"]`);
@@ -153,20 +165,24 @@ export default function Pedido() {
                 </div>
               </>
             ) : (
-              <>
+              <div key={prefill?.n ?? 0} className="campos-reforma">
                 <label>
-                  Tipo de reforma
-                  <select name="reforma" required defaultValue="">
+                  Tipo de vehículo
+                  <select name="tipo_vehiculo" required defaultValue={prefill?.vehiculo ?? ''}>
                     <option value="" disabled>Elige una opción</option>
-                    <option>Camperización</option>
-                    <option>Estriberas / peldaños laterales</option>
-                    <option>Enganche de remolque</option>
-                    <option>Otra</option>
+                    <option>Moto</option>
+                    <option>Coche</option>
+                    <option>Furgoneta</option>
+                    <option>Camper</option>
+                    <option>Camión</option>
                   </select>
                 </label>
                 <label>Marca y modelo<input name="vehiculo" required placeholder="Ej.: Fiat Ducato" /></label>
-                <label>Cuéntame qué quieres hacer<textarea name="descripcion" rows="3" required /></label>
-              </>
+                <label>
+                  Reformas que quieres homologar
+                  <textarea name="reformas" rows="3" required defaultValue={prefill?.reformas?.join(', ') ?? ''} placeholder="Ej.: camperización, placa solar y toldo" />
+                </label>
+              </div>
             )}
           </fieldset>
 
@@ -217,7 +233,8 @@ export default function Pedido() {
             <legend>Resumen</legend>
             <dl className="resumen">
               <dt>Servicio</dt><dd>{resumen.servicio}</dd>
-              <dt>Vehículo</dt><dd>{[resumen.categoria, resumen.vehiculo].filter(Boolean).join(' · ') || resumen.reforma}</dd>
+              <dt>Vehículo</dt><dd>{[resumen.categoria || resumen.tipo_vehiculo, resumen.vehiculo].filter(Boolean).join(' · ')}</dd>
+              {!ficha && <><dt>Reformas</dt><dd>{resumen.reformas}</dd></>}
               {ficha && <><dt>Procedencia</dt><dd>{resumen.pais}</dd></>}
               {ficha && <><dt>ITV</dt><dd>{[resumen.estacion_itv, resumen.provincia_itv].filter(Boolean).join(', ')}</dd></>}
               <dt>Contacto</dt><dd>{[resumen.nombre, resumen.telefono, resumen.email].filter(Boolean).join(' · ')}</dd>

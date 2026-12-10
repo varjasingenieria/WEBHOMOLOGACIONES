@@ -20,7 +20,8 @@ export function iniciarScrollSuave() {
   return lenis;
 }
 
-export function irA(destino) {
-  if (lenis) lenis.scrollTo(destino, { offset: 0 });
-  else window.scrollTo({ top: typeof destino === 'number' ? destino : 0 });
+export function irA(destino, offset = 0) {
+  if (lenis) lenis.scrollTo(destino, { offset });
+  else if (typeof destino === 'number') window.scrollTo({ top: destino + offset });
+  else destino.scrollIntoView({ block: 'start' });
 }
