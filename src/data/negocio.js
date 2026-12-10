@@ -1,7 +1,6 @@
 // Datos del negocio. Fuente: docs/briefing.md. No añadir datos que no estén confirmados.
 export const NEGOCIO = {
-  marca: 'VARJAS INGENIERÍA',
-  lema: 'Ingeniería al servicio de lo que necesitas',
+  marca: 'Homologa Vehículos',
   titular: 'Alejandro Varjas Carrasco',
   profesion: 'Ingeniero Técnico Industrial (especialidad Mecánica)',
   colegiado: '3375',

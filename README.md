@@ -1,4 +1,4 @@
-# Web de VARJAS INGENIERÍA
+# Web de Homologa Vehículos
 
 Fichas técnicas reducidas y homologaciones de vehículos. El briefing del negocio (`docs/briefing.md`) se guarda fuera del repositorio mientras sea público. Lo que falta por confirmar, en [`docs/pendientes.md`](docs/pendientes.md).
 

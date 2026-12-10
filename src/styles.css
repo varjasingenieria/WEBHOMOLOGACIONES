@@ -321,7 +321,6 @@ p { margin: 0 0 1em; }
 .pie h3 { color: #fff; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; }
 .pie a { color: #e0e7ea; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; }
 .pie a:hover { color: var(--secundario); }
-.pie__lema { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--secundario); }
 .pie__final { border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 2.5rem; padding-top: 1.2rem; font-size: 0.82rem; }
 @media (max-width: 760px) { .pie__rejilla { grid-template-columns: 1fr; } }
 

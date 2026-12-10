@@ -12,11 +12,11 @@ export function BannerBorrador() {
 }
 
 export function Logo({ base = '/' }) {
-  // Provisional: sustituir por los archivos reales de la carpeta LOGO (LOGO VARJAS INGENIERIA.png / AV.png).
+  // PENDIENTE: logotipo provisional hecho con texto. Sustituir por el logo de Homologa Vehículos cuando esté.
   return (
     <a href={base} className="logo" aria-label={`${NEGOCIO.marca}, inicio`}>
-      <span className="logo__monograma" aria-hidden="true">AV</span>
-      <span className="logo__texto">VARJAS<br />INGENIERÍA</span>
+      <span className="logo__monograma" aria-hidden="true">HV</span>
+      <span className="logo__texto">HOMOLOGA<br />VEHÍCULOS</span>
     </a>
   );
 }
@@ -70,7 +70,6 @@ export function Pie() {
       <div className="contenedor pie__rejilla">
         <div>
           <Logo />
-          <p className="pie__lema">«{NEGOCIO.lema}»</p>
           <p>
             {NEGOCIO.titular}
             <br />

@@ -5,7 +5,7 @@ En la web, cada hueco aparece en amarillo como `[PENDIENTE: …]`. Para encontra
 ## Datos que tiene que confirmar Alejandro (briefing, apartado 14)
 
 - [ ] **NIF y domicilio fiscal** (aviso legal y privacidad). Urgente: sin ellos no se publica. Rellenar en `src/data/negocio.js` (`nif`, `domicilio`).
-- [ ] Dominio definitivo (propuesto: mifichareducida.es) y compra. Después: `canonical`, Open Graph y `url` en los datos estructurados.
+- [ ] Dominio definitivo y compra. La marca es **Homologa Vehículos**: valorar un dominio con ese nombre en lugar de mifichareducida.es. Después: `canonical`, Open Graph y `url` en los datos estructurados.
 - [ ] Foto profesional → `public/img/` y `FOTO_ALEJANDRO` en `src/data/negocio.js`.
 - [ ] ¿Se publica el precio de la ficha (50 € + IVA)?
 - [x] Forma de pago: solo transferencia bancaria, antes de empezar el trabajo (confirmado). El IBAN no se publica en la web.
@@ -18,12 +18,12 @@ En la web, cada hueco aparece en amarillo como `[PENDIENTE: …]`. Para encontra
 ## Material que falta
 
 - [ ] Vídeo de fondo del hero (coches reales, bucle, sin sonido, ligero) → `public/video/hero.mp4` + póster, y rutas en `HERO_VIDEO`.
-- [ ] Archivos del logo (carpeta `LOGO`): ahora hay un monograma «AV» provisional hecho con texto. Ojo: el logo actual es verde #217346 y la web usa la nueva paleta (Dark Teal): decidir si se adapta el logo a la paleta.
+- [ ] Logotipo de **Homologa Vehículos** (lo pasará Alejandro). Ahora hay un «HV» provisional hecho con texto, también en el favicon.
 - [ ] Fotos de coches reales.
 
 ## Técnico y legal
 
-- [ ] Conectar el formulario (con archivos adjuntos) para que llegue a varjasingenieria@gmail.com sin dejar documentos en sitios públicos (`ENDPOINT_FORMULARIO` en `src/components/Contacto.jsx`).
+- [ ] Conectar el formulario (con archivos adjuntos) para que llegue a varjasingenieria@gmail.com sin dejar documentos en sitios públicos (`ENDPOINT_PEDIDO` en `src/components/Pedido.jsx`).
 - [ ] Elegir alojamiento y proveedores, y listarlos en la política de privacidad (encargados del tratamiento y transferencias internacionales).
 - [ ] Plazos concretos de conservación de datos (privacidad).
 - [ ] Enlace a las normas profesionales del COITI Jaén (aviso legal).
