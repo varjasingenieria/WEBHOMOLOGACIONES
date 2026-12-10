@@ -26,9 +26,9 @@ export function Cabecera({ enInicio = true }) {
   const enlaces = [
     ['Ficha reducida', `${p}#ficha-reducida`],
     ['Homologaciones', `${p}#homologaciones`],
-    ['Sobre mí', `${p}#sobre-mi`],
+    ['Qué enviar', `${p}#que-enviar`],
     ['Preguntas', `${p}#preguntas`],
-    ['Contacto', `${p}#contacto`],
+    ['Contacto', `${p}#pedir`],
   ];
   return (
     <header className="cabecera">
@@ -38,8 +38,8 @@ export function Cabecera({ enInicio = true }) {
           {enlaces.map(([t, h]) => (
             <a key={h} href={h} onClick={() => setAbierto(false)}>{t}</a>
           ))}
-          <a className="boton boton--pequeno" href={waLink()} target="_blank" rel="noopener">
-            <MessageCircle size={16} aria-hidden="true" /> WhatsApp
+          <a className="boton boton--pequeno" href={`${p}#pedir`} onClick={() => setAbierto(false)}>
+            Pedir mi ficha
           </a>
         </nav>
         <button

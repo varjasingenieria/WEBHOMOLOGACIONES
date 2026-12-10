@@ -238,22 +238,6 @@ p { margin: 0 0 1em; }
 .taller p { color: var(--texto-suave); margin: 0; }
 @media (max-width: 700px) { .taller { grid-template-columns: 1fr; } }
 
-/* ---------- Sobre mí ---------- */
-.sobre-mi { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 3.5rem; align-items: center; }
-.foto-hueco {
-  aspect-ratio: 4 / 5; border-radius: var(--radio); background: var(--primario); color: var(--secundario);
-  display: grid; place-items: center; align-content: center; gap: 1.5rem; padding: 1.5rem; text-align: center;
-}
-.foto-hueco span { font-size: clamp(4rem, 10vw, 7rem); font-weight: 800; letter-spacing: -0.04em; }
-.sobre-mi__foto img { border-radius: var(--radio); aspect-ratio: 4 / 5; object-fit: cover; }
-.trayectoria { list-style: none; padding: 0; margin: 1.8rem 0 0; border-top: 1px solid rgba(15, 76, 92, 0.2); }
-.trayectoria li { padding: 0.8rem 0; border-bottom: 1px solid rgba(15, 76, 92, 0.2); font-size: 0.95rem; color: var(--texto-suave); }
-.trayectoria strong { display: inline-block; min-width: 7.5rem; color: var(--primario); }
-@media (max-width: 800px) {
-  .sobre-mi, .dos-columnas { grid-template-columns: 1fr; gap: 2rem; }
-  .sobre-mi__foto { max-width: 320px; }
-}
-
 /* ---------- FAQ ---------- */
 .faq details { border-bottom: 1px solid var(--borde); }
 .faq summary { cursor: pointer; list-style: none; padding: 1.2rem 2.5rem 1.2rem 0; font-weight: 700; font-size: 1.05rem; position: relative; }
@@ -262,32 +246,72 @@ p { margin: 0 0 1em; }
 .faq details[open] summary::after { content: '−'; }
 .faq details p { color: var(--texto-suave); padding-bottom: 1rem; }
 
-/* ---------- Contacto ---------- */
-.contacto { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem; align-items: start; }
-.contacto__info p { color: #e6eff2; }
-.contacto__respuesta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-weight: 600; }
-.contacto__canales { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.7rem; }
-.contacto__canales a {
+/* ---------- Qué enviar ---------- */
+.documentos { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.documento { background: var(--platino); border-radius: var(--radio); padding: 1.5rem; }
+.documento .icono-circulo { width: 52px; height: 52px; }
+.documento h3 { font-size: 1.02rem; }
+.documento p { color: var(--texto-suave); margin: 0; font-size: 0.93rem; }
+.garantias { margin: 0 0 1.4rem; font-size: 0.95rem; }
+.garantias li::marker { color: var(--acento); }
+.hero__precio { font-size: 1.15rem; margin: 1.4rem 0 0; color: #d9e6ea; }
+.hero__precio strong { font-size: 1.7rem; color: #fff; }
+.hero__precio .pendiente { margin: 0; }
+.hero__datos a { color: inherit; text-decoration: none; }
+
+/* ---------- Pedido (formulario por pasos) ---------- */
+.pedido { display: grid; grid-template-columns: 0.9fr 1.2fr; gap: 3rem; align-items: start; }
+.pedido__info p { color: #e6eff2; }
+.pedido__respuesta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-weight: 600; }
+.pedido__canales { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.7rem; }
+.pedido__canales a {
   display: flex; align-items: center; gap: 0.7rem; color: #fff; text-decoration: none; font-weight: 700;
   padding: 0.9rem 1.1rem; border-radius: 12px; background: rgba(255, 255, 255, 0.1); word-break: break-all;
 }
-.contacto__canales a:hover { background: rgba(255, 255, 255, 0.18); }
-.formulario { background: #fff; color: var(--texto); border-radius: var(--radio); padding: clamp(1.3rem, 3vw, 2rem); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18); display: grid; gap: 1rem; }
+.pedido__canales a:hover { background: rgba(255, 255, 255, 0.18); }
+.formulario { background: #fff; color: var(--texto); border-radius: var(--radio); padding: clamp(1.3rem, 3vw, 2rem); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18); display: grid; gap: 1rem; scroll-margin-top: calc(var(--cabecera) + 1rem); }
+.formulario fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 1rem; min-width: 0; }
+.formulario fieldset[hidden] { display: none; }
+.formulario legend { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; padding: 0; margin-bottom: 0.2rem; }
 .formulario label { display: grid; gap: 0.35rem; font-weight: 600; font-size: 0.9rem; }
-.formulario input:not([type='checkbox']):not([type='file']), .formulario select, .formulario textarea {
+.formulario input:not([type='checkbox']):not([type='radio']):not([type='file']), .formulario select, .formulario textarea {
   font: inherit; font-weight: 400; padding: 0.75rem 0.9rem; border: 1.5px solid var(--borde); border-radius: 10px; background: #fff; width: 100%;
 }
-.formulario input:focus, .formulario select:focus, .formulario textarea:focus { outline: none; border-color: var(--primario); box-shadow: 0 0 0 3px var(--secundario-claro); }
+.formulario input:focus, .formulario select:focus, .formulario textarea:focus { outline: none; border-color: var(--primario); box-shadow: 0 0 0 3px var(--secundario); }
 .campos-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.archivos { border: 2px dashed var(--borde); border-radius: 12px; padding: 1rem; color: var(--texto-suave); text-align: center; justify-items: center; cursor: pointer; }
-.archivos input { font-size: 0.85rem; max-width: 100%; }
-.check { display: flex !important; grid-template-columns: none; align-items: start; gap: 0.6rem !important; font-weight: 400 !important; }
+.ayuda { font-size: 0.85rem; color: var(--texto-suave); margin: 0; }
+.progreso { list-style: none; padding: 0; margin: 0 0 0.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; counter-reset: paso; }
+.progreso li { font-size: 0.72rem; font-weight: 600; color: var(--texto-suave); border-top: 4px solid var(--platino); padding-top: 0.5rem; line-height: 1.25; }
+.progreso li span { display: none; }
+.progreso li.hecho { border-color: var(--primario); }
+.progreso li.actual { border-color: var(--acento); color: var(--texto); }
+.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.opcion { display: flex !important; align-items: center; gap: 0.7rem !important; padding: 1rem; border: 2px solid var(--borde); border-radius: 12px; cursor: pointer; color: var(--primario); }
+.opcion input { position: absolute; opacity: 0; pointer-events: none; }
+.opcion span { display: grid; color: var(--texto); }
+.opcion small { font-weight: 400; color: var(--texto-suave); }
+.opcion.activa { border-color: var(--acento); background: var(--secundario-claro); }
+.opcion:has(input:focus-visible) { outline: 3px solid var(--acento); outline-offset: 2px; }
+.archivo { display: grid !important; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.8rem !important; padding: 0.9rem 1rem; border: 2px dashed var(--borde); border-radius: 12px; cursor: pointer; color: var(--primario); position: relative; }
+.archivo:hover { border-color: var(--primario); }
+.archivo__texto { display: grid; color: var(--texto); }
+.archivo__texto small { font-weight: 400; color: var(--texto-suave); }
+.archivo__nec { font-style: normal; font-size: 0.72rem; font-weight: 700; color: var(--acento-oscuro); }
+.archivo__estado { font-size: 0.82rem; font-weight: 700; background: var(--platino); padding: 0.3rem 0.7rem; border-radius: 999px; color: var(--texto); }
+.archivo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.resumen { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; margin: 0; font-size: 0.93rem; }
+.resumen dt { font-weight: 700; color: var(--primario); }
+.resumen dd { margin: 0; }
+.check { display: flex !important; align-items: start; gap: 0.6rem !important; font-weight: 400 !important; }
 .check input { margin-top: 0.3rem; accent-color: var(--primario); }
-.formulario .boton { width: 100%; }
+.pedido__botones { display: flex; gap: 0.75rem; justify-content: flex-end; }
+.pedido__botones .boton:last-child { flex: 1; max-width: 260px; }
 .formulario__aviso { background: var(--secundario-claro); color: var(--primario-oscuro); padding: 0.8rem 1rem; border-radius: 10px; margin: 0; font-weight: 600; }
 @media (max-width: 860px) {
-  .contacto { grid-template-columns: 1fr; }
-  .campos-2 { grid-template-columns: 1fr; }
+  .pedido { grid-template-columns: 1fr; }
+  .campos-2, .opciones { grid-template-columns: 1fr; }
+  .progreso li { font-size: 0; }
+  .progreso li span { display: inline; font-size: 0.8rem; }
 }
 
 /* ---------- Pie ---------- */

@@ -8,7 +8,7 @@ En la web, cada hueco aparece en amarillo como `[PENDIENTE: …]`. Para encontra
 - [ ] Dominio definitivo (propuesto: mifichareducida.es) y compra. Después: `canonical`, Open Graph y `url` en los datos estructurados.
 - [ ] Foto profesional → `public/img/` y `FOTO_ALEJANDRO` en `src/data/negocio.js`.
 - [ ] ¿Se publica el precio de la ficha (50 € + IVA)?
-- [ ] Formas de pago (transferencia, Bizum, efectivo).
+- [x] Forma de pago: solo transferencia bancaria, antes de empezar el trabajo (confirmado). El IBAN no se publica en la web.
 - [ ] ¿Motos, clásicos y otras categorías?
 - [ ] Ámbito geográfico de las reformas (propuesta: Jaén y provincia; resto de Andalucía, consultar).
 - [ ] Qué reformas se anuncian además de camperización, estriberas y enganche. En la sección interactiva aparecen en amarillo: neumáticos y llantas, suspensión, defensas y accesorios 4×4, cambio de plazas, iluminación (esta última **no está** en el briefing) y la pestaña Moto entera. Si no se confirman, se quitan de `src/data/vehiculos.js`.

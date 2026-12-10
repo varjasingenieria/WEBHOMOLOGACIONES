@@ -24,8 +24,6 @@ export const waLink = (texto = 'Hola Alejandro, necesito una ficha reducida para
 // Cuando exista: guardar en public/video/hero.mp4 (y un póster en public/video/hero.jpg) y poner las rutas aquí.
 export const HERO_VIDEO = { src: null, poster: null };
 
-// Foto de Alejandro. null = pendiente.
-export const FOTO_ALEJANDRO = null;
 
 export const FAQ = [
   {
@@ -34,7 +32,7 @@ export const FAQ = [
   },
   {
     q: '¿Cuánto tarda?',
-    a: '12 horas desde que recibo la documentación completa.',
+    a: '12 horas desde que recibo la documentación completa y el pago (por transferencia bancaria).',
   },
   {
     q: '¿Vale para cualquier provincia?',
@@ -43,6 +41,10 @@ export const FAQ = [
   {
     q: '¿Qué pasa si mi coche lleva bola de remolque?',
     a: 'Compruebo que el enganche esté entre los homologados por el fabricante. Si no lo está, puede tratarse de una reforma, y te aviso antes.',
+  },
+  {
+    q: '¿Puedo hacer la ficha reducida de cualquier vehículo?',
+    a: 'El vehículo tiene que tener contraseña de homologación. La encontrarás en la placa del fabricante y en la documentación del país de origen. Si no la tiene, es otro trámite: escríbeme y te digo cuál.',
   },
   {
     q: '¿Necesito la ficha reducida si tengo el COC?',

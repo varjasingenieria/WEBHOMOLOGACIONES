@@ -1,0 +1,259 @@
+import { useRef, useState } from 'react';
+import { MessageCircle, Phone, Mail, Upload, Clock, ArrowRight, ArrowLeft, FileText, Wrench } from 'lucide-react';
+import { NEGOCIO, waLink } from '../data/negocio';
+import Pendiente from './Pendiente';
+
+// PENDIENTE: servicio que recibe el pedido (datos + archivos) y lo manda a varjasingenieria@gmail.com.
+// Los documentos tienen datos personales: deben guardarse en un sitio privado y borrarse cuando dejen de hacer falta.
+// Mientras sea null, el formulario no envía nada.
+const ENDPOINT_PEDIDO = null;
+
+const PAISES = [
+  'Alemania', 'Austria', 'Bélgica', 'Bulgaria', 'Chequia', 'Chipre', 'Croacia', 'Dinamarca', 'Eslovaquia',
+  'Eslovenia', 'Estonia', 'Finlandia', 'Francia', 'Grecia', 'Hungría', 'Irlanda', 'Italia', 'Letonia',
+  'Lituania', 'Luxemburgo', 'Malta', 'Países Bajos', 'Polonia', 'Portugal', 'Rumanía', 'Suecia', 'Otro',
+];
+
+const PASOS = ['Servicio y vehículo', 'Documentación', 'Tus datos', 'Resumen'];
+
+function Archivo({ nombre, titulo, ayuda, requerido = false }) {
+  const [n, setN] = useState(0);
+  return (
+    <label className="archivo">
+      <Upload size={20} aria-hidden="true" />
+      <span className="archivo__texto">
+        <strong>{titulo}</strong>{requerido && <em className="archivo__nec">Necesario</em>}
+        <small>{ayuda}</small>
+      </span>
+      <span className="archivo__estado">{n ? `${n} archivo${n > 1 ? 's' : ''}` : 'Elegir'}</span>
+      <input
+        type="file"
+        name={nombre}
+        multiple
+        accept="image/*,.pdf"
+        onChange={(e) => setN(e.target.files.length)}
+      />
+    </label>
+  );
+}
+
+export default function Pedido() {
+  const [paso, setPaso] = useState(0);
+  const [servicio, setServicio] = useState('ficha');
+  const [enganche, setEnganche] = useState('no');
+  const [resumen, setResumen] = useState({});
+  const [aviso, setAviso] = useState('');
+  const form = useRef(null);
+  const ficha = servicio === 'ficha';
+
+  const pasoValido = () => {
+    const actual = form.current.querySelector(`fieldset[data-paso="${paso}"]`);
+    const invalido = [...actual.elements].find((el) => el.willValidate && !el.checkValidity());
+    if (invalido) {
+      invalido.reportValidity();
+      return false;
+    }
+    return true;
+  };
+
+  const ir = (destino) => {
+    if (destino > paso && !pasoValido()) return;
+    if (destino === 3) setResumen(Object.fromEntries(new FormData(form.current)));
+    setPaso(destino);
+    form.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const enviar = (e) => {
+    e.preventDefault();
+    if (!ENDPOINT_PEDIDO) {
+      setAviso('El formulario todavía no está conectado. Mientras tanto, envíame la documentación por WhatsApp o email.');
+    }
+  };
+
+  return (
+    <section id="pedir" className="seccion seccion--primario">
+      <div className="contenedor pedido">
+        <div className="pedido__info">
+          <p className="antetitulo antetitulo--claro">Pedido</p>
+          <h2>Pide tu ficha reducida o el <em>presupuesto</em> de tu reforma</h2>
+          <p>Rellena el formulario en unos minutos y sube las fotos. Si lo prefieres, mándalo todo por WhatsApp.</p>
+          <p className="pedido__respuesta">
+            <Clock size={18} aria-hidden="true" /> Te respondo en menos de 12 h.{' '}
+            <Pendiente>confirmar horario o compromiso de respuesta</Pendiente>
+          </p>
+          <ul className="pedido__canales">
+            <li><a href={waLink()} target="_blank" rel="noopener"><MessageCircle aria-hidden="true" /> WhatsApp · {NEGOCIO.telefono}</a></li>
+            <li><a href={NEGOCIO.telefonoHref}><Phone aria-hidden="true" /> Llamar · {NEGOCIO.telefono}</a></li>
+            <li><a href={`mailto:${NEGOCIO.email}`}><Mail aria-hidden="true" /> {NEGOCIO.email}</a></li>
+          </ul>
+        </div>
+
+        <form className="formulario" ref={form} onSubmit={enviar} >
+          {!ENDPOINT_PEDIDO && (
+            <Pendiente bloque>conectar el envío del pedido (con archivos) a {NEGOCIO.email}</Pendiente>
+          )}
+
+          <ol className="progreso" aria-label="Pasos del pedido">
+            {PASOS.map((t, i) => (
+              <li key={t} className={i === paso ? 'actual' : i < paso ? 'hecho' : ''} aria-current={i === paso ? 'step' : undefined}>
+                <span>{i + 1}</span> {t}
+              </li>
+            ))}
+          </ol>
+
+          {/* Paso 1 */}
+          <fieldset data-paso="0" hidden={paso !== 0}>
+            <legend>¿Qué necesitas?</legend>
+            <div className="opciones">
+              <label className={`opcion ${ficha ? 'activa' : ''}`}>
+                <input type="radio" name="servicio" value="Ficha reducida" checked={ficha} onChange={() => setServicio('ficha')} />
+                <FileText aria-hidden="true" /> <span><strong>Ficha reducida</strong><small>Para matricular un vehículo importado</small></span>
+              </label>
+              <label className={`opcion ${!ficha ? 'activa' : ''}`}>
+                <input type="radio" name="servicio" value="Reforma" checked={!ficha} onChange={() => setServicio('reforma')} />
+                <Wrench aria-hidden="true" /> <span><strong>Reforma</strong><small>Presupuesto sin compromiso</small></span>
+              </label>
+            </div>
+
+            {ficha ? (
+              <>
+                <div className="campos-2">
+                  <label>
+                    Tipo de vehículo
+                    <select name="categoria" required defaultValue="">
+                      <option value="" disabled>Elige una opción</option>
+                      <option>Turismo (M1)</option>
+                      <option>Furgoneta o comercial ligero (N1)</option>
+                      <option>Otro (moto, clásico…)</option>
+                    </select>
+                  </label>
+                  <label>
+                    País de procedencia
+                    <select name="pais" required defaultValue="">
+                      <option value="" disabled>Elige un país</option>
+                      {PAISES.map((p) => <option key={p}>{p}</option>)}
+                    </select>
+                  </label>
+                </div>
+                <p className="ayuda">«Otro (moto, clásico…)» <Pendiente>confirmar si se ofrecen motos y clásicos</Pendiente></p>
+                <label>Marca y modelo<input name="vehiculo" required placeholder="Ej.: Volkswagen Golf 2.0 TDI" /></label>
+                <div className="campos-2">
+                  <label>
+                    ¿Tienes el COC?
+                    <select name="coc" defaultValue="No">
+                      <option>No</option><option>Sí</option><option>No lo sé</option>
+                    </select>
+                  </label>
+                  <label>
+                    ¿Lleva enganche de remolque?
+                    <select name="enganche" value={enganche === 'si' ? 'Sí' : 'No'} onChange={(e) => setEnganche(e.target.value === 'Sí' ? 'si' : 'no')}>
+                      <option>No</option><option>Sí</option>
+                    </select>
+                  </label>
+                </div>
+              </>
+            ) : (
+              <>
+                <label>
+                  Tipo de reforma
+                  <select name="reforma" required defaultValue="">
+                    <option value="" disabled>Elige una opción</option>
+                    <option>Camperización</option>
+                    <option>Estriberas / peldaños laterales</option>
+                    <option>Enganche de remolque</option>
+                    <option>Otra</option>
+                  </select>
+                </label>
+                <label>Marca y modelo<input name="vehiculo" required placeholder="Ej.: Fiat Ducato" /></label>
+                <label>Cuéntame qué quieres hacer<textarea name="descripcion" rows="3" required /></label>
+              </>
+            )}
+          </fieldset>
+
+          {/* Paso 2 */}
+          <fieldset data-paso="1" hidden={paso !== 1}>
+            <legend>Documentación</legend>
+            {ficha ? (
+              <>
+                <Archivo nombre="permiso" titulo="Permiso de circulación extranjero" ayuda="Todas las páginas, por las dos caras" requerido />
+                <Archivo nombre="placa" titulo="Placa del fabricante" ayuda="Con el bastidor (VIN) bien legible" requerido />
+                <Archivo nombre="fotos" titulo="Fotos del vehículo" ayuda="Exterior" requerido />
+                <Archivo nombre="coc" titulo="COC o documentación del fabricante" ayuda="Si la tienes" />
+                {enganche === 'si' && <Archivo nombre="placa_enganche" titulo="Placa del enganche" ayuda="Foto de la placa del enganche de remolque" requerido />}
+              </>
+            ) : (
+              <Archivo nombre="fotos" titulo="Fotos del vehículo y de la reforma" ayuda="Opcional, ayudan a darte un presupuesto más ajustado" />
+            )}
+            <p className="ayuda">¿Prefieres hacer las fotos con calma? Sigue sin ellas y mándalas luego por WhatsApp.</p>
+          </fieldset>
+
+          {/* Paso 3 */}
+          <fieldset data-paso="2" hidden={paso !== 2}>
+            <legend>Tus datos</legend>
+            <div className="campos-2">
+              <label>Nombre<input name="nombre" autoComplete="name" required /></label>
+              <label>Teléfono<input name="telefono" type="tel" autoComplete="tel" required /></label>
+            </div>
+            <label>Email<input name="email" type="email" autoComplete="email" required /></label>
+            <div className="campos-2">
+              <label>
+                Eres…
+                <select name="tipo_cliente" required defaultValue="">
+                  <option value="" disabled>Elige una opción</option>
+                  <option>Particular</option>
+                  <option>Compraventa / importador</option>
+                  <option>Gestoría</option>
+                  <option>Taller</option>
+                </select>
+              </label>
+              {ficha && <label>Provincia de la ITV<input name="provincia_itv" required placeholder="Ej.: Jaén" /></label>}
+            </div>
+            {ficha && <label>Estación ITV (si ya la sabes)<input name="estacion_itv" placeholder="Opcional" /></label>}
+            <label>Factura a nombre de empresa: CIF<input name="cif" placeholder="Opcional" /></label>
+          </fieldset>
+
+          {/* Paso 4 */}
+          <fieldset data-paso="3" hidden={paso !== 3}>
+            <legend>Resumen</legend>
+            <dl className="resumen">
+              <dt>Servicio</dt><dd>{resumen.servicio}</dd>
+              <dt>Vehículo</dt><dd>{[resumen.categoria, resumen.vehiculo].filter(Boolean).join(' · ') || resumen.reforma}</dd>
+              {ficha && <><dt>Procedencia</dt><dd>{resumen.pais}</dd></>}
+              {ficha && <><dt>ITV</dt><dd>{[resumen.estacion_itv, resumen.provincia_itv].filter(Boolean).join(', ')}</dd></>}
+              <dt>Contacto</dt><dd>{[resumen.nombre, resumen.telefono, resumen.email].filter(Boolean).join(' · ')}</dd>
+              {ficha ? (
+                <><dt>Precio</dt><dd>50 € + IVA (60,50 €) · entrega en 12 h desde el pago <Pendiente>confirmar si se publica el precio</Pendiente></dd></>
+              ) : (
+                <><dt>Precio</dt><dd>Te paso presupuesto sin compromiso</dd></>
+              )}
+            </dl>
+            <p className="ayuda">
+              Pago por transferencia bancaria. Reviso tu documentación, te confirmo que el vehículo es apto y te
+              envío el importe y los datos para la transferencia. Empiezo en cuanto recibo el pago.
+            </p>
+            <label className="check">
+              <input type="checkbox" name="privacidad" required />
+              <span>He leído y acepto la <a href="/privacidad/" target="_blank">política de privacidad</a>.</span>
+            </label>
+          </fieldset>
+
+          <div className="pedido__botones">
+            {paso > 0 && (
+              <button type="button" className="boton boton--secundario" onClick={() => ir(paso - 1)}>
+                <ArrowLeft size={18} aria-hidden="true" /> Atrás
+              </button>
+            )}
+            {paso < 3 ? (
+              <button type="button" className="boton" onClick={() => ir(paso + 1)}>
+                Siguiente <ArrowRight size={18} aria-hidden="true" />
+              </button>
+            ) : (
+              <button type="submit" className="boton">Enviar pedido</button>
+            )}
+          </div>
+          {aviso && <p className="formulario__aviso" role="status">{aviso}</p>}
+        </form>
+      </div>
+    </section>
+  );
+}

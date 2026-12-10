@@ -153,7 +153,7 @@ export default function HomologacionPorPiezas() {
                 )}
               </article>
             ))}
-            <a href="#contacto" className="boton boton--secundario piezas__cta">
+            <a href="#pedir" className="boton boton--secundario piezas__cta">
               Pide presupuesto de tu reforma <ArrowRight size={18} aria-hidden="true" />
             </a>
           </div>

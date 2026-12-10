@@ -1,10 +1,10 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import {
-  MessageCircle, Phone, UserRound, Clock, Send, ShieldCheck, FileText, BadgeCheck,
-  Wrench, ClipboardCheck, ArrowRight, Store, Building2, Car,
+  MessageCircle, Phone, Clock, Send, ShieldCheck, FileText, BadgeCheck,
+  Wrench, ClipboardCheck, ArrowRight, Store, Building2, Car, Camera, Tag, ScanLine, Link2,
 } from 'lucide-react';
-import { NEGOCIO, waLink, HERO_VIDEO, FOTO_ALEJANDRO, FAQ } from '../data/negocio';
+import { NEGOCIO, waLink, HERO_VIDEO, FAQ } from '../data/negocio';
 import Pendiente from './Pendiente';
 import { reduceMovimiento } from '../lib/scrollSuave';
 
@@ -41,17 +41,22 @@ export function Hero() {
         <p className="hero__sub hero__anim">
           Firmada por un ingeniero colegiado. Yo mismo la envío a la ITV.
         </p>
+        <p className="hero__precio hero__anim">
+          <strong>50 € + IVA</strong> <span>· entrega en 12 h</span>{' '}
+          <Pendiente>confirmar si se publica el precio</Pendiente>
+        </p>
         <div className="hero__botones hero__anim">
-          <a className="boton boton--grande" href={waLink()} target="_blank" rel="noopener">
-            <MessageCircle size={20} aria-hidden="true" /> Enviar documentación por WhatsApp
+          <a className="boton boton--grande" href="#pedir">
+            Pedir mi ficha reducida <ArrowRight size={20} aria-hidden="true" />
           </a>
-          <a className="boton boton--grande boton--claro" href={NEGOCIO.telefonoHref}>
-            <Phone size={20} aria-hidden="true" /> Llamar · {NEGOCIO.telefono}
+          <a className="boton boton--grande boton--claro" href={waLink()} target="_blank" rel="noopener">
+            <MessageCircle size={20} aria-hidden="true" /> Por WhatsApp
           </a>
         </div>
         <ul className="hero__datos hero__anim">
-          <li><BadgeCheck size={18} aria-hidden="true" /> Colegiado nº {NEGOCIO.colegiado} · {NEGOCIO.colegioCorto}</li>
-          <li><Send size={18} aria-hidden="true" /> 100 % a distancia, para cualquier provincia</li>
+          <li><BadgeCheck size={18} aria-hidden="true" /> Firmada por ingeniero colegiado</li>
+          <li><Send size={18} aria-hidden="true" /> Enviada a la ITV que elijas</li>
+          <li><Phone size={18} aria-hidden="true" /> <a href={NEGOCIO.telefonoHref}>{NEGOCIO.telefono}</a></li>
         </ul>
       </div>
     </section>
@@ -60,10 +65,10 @@ export function Hero() {
 
 /* ---------- Ventajas ---------- */
 const VENTAJAS = [
-  { Icono: UserRound, t: 'El ingeniero que te atiende es el que firma', d: 'Sin centralitas ni intermediarios. Hablas directamente conmigo, mano a mano.' },
-  { Icono: Clock, t: 'Ficha reducida en 12 horas', d: 'Desde que recibo la documentación completa.' },
+  { Icono: BadgeCheck, t: 'Firmada por ingeniero colegiado', d: 'Ingeniero técnico industrial colegiado, con firma válida para cualquier estación ITV de España.' },
+  { Icono: Clock, t: 'Ficha reducida en 12 horas', d: 'Desde que recibo la documentación completa y el pago.' },
   { Icono: Send, t: 'Yo la envío a la ITV', d: 'Mando la documentación por email a la estación ITV para que la revisen antes. Tú solo llevas el coche.' },
-  { Icono: ShieldCheck, t: 'Conozco la ITV por dentro', d: 'He trabajado en una estación ITV con vehículos importados y reformas. Cada documento sale pensado para la inspección.' },
+  { Icono: ShieldCheck, t: '100 % online', d: 'Todo por la web, WhatsApp o email. Sin desplazamientos y desde cualquier provincia.' },
 ];
 
 export function Ventajas() {
@@ -97,8 +102,8 @@ const PASOS_FICHA = [
       </>
     ),
   },
-  { t: 'En 12 horas tienes la ficha', d: 'Firmada por mí, ingeniero técnico industrial colegiado.' },
-  { t: 'La envío a la ITV', d: 'Mando yo mismo la documentación a la estación ITV que elijas para que la revisen.' },
+  { t: 'Te confirmo y pagas', d: 'Reviso que tu vehículo es apto para ficha reducida y te paso el importe. El pago es por transferencia bancaria, antes de empezar.' },
+  { t: 'En 12 horas, ficha firmada y enviada a la ITV', d: 'Desde que recibo el pago. Mando yo mismo la documentación a la estación ITV que elijas para que la revisen.' },
   { t: 'Pasas la ITV y matriculas', d: 'Llevas el coche a la inspección y matriculas.' },
 ];
 
@@ -130,6 +135,8 @@ export function FichaReducida() {
             </ul>
             <h3><Store size={20} aria-hidden="true" /> Para quién</h3>
             <p>Compraventas, importadores, gestorías y particulares con un vehículo importado de la UE pendiente de matricular.</p>
+            <h3><FileText size={20} aria-hidden="true" /> Ejemplo de ficha</h3>
+            <p><Pendiente>subir un ejemplo de ficha reducida con datos ficticios (PDF)</Pendiente></p>
           </div>
         </div>
 
@@ -150,8 +157,13 @@ export function FichaReducida() {
             <p className="precio__cifra">50 € <small>+ IVA</small></p>
             <p className="precio__iva">60,50 € IVA incluido</p>
             <Pendiente>confirmar si se publica el precio</Pendiente>
-            <a className="boton" href={waLink()} target="_blank" rel="noopener">
-              Pide tu ficha reducida <ArrowRight size={18} aria-hidden="true" />
+            <ul className="lista-check garantias">
+              <li>Ficha firmada y enviada a la estación ITV que elijas</li>
+              <li>Si la ITV pide cambios en la ficha, se corrigen sin coste <Pendiente>confirmar</Pendiente></li>
+              <li>Si tu vehículo no es apto para ficha reducida, te lo digo antes y no pagas nada <Pendiente>confirmar</Pendiente></li>
+            </ul>
+            <a className="boton" href="#pedir">
+              Pedir mi ficha reducida <ArrowRight size={18} aria-hidden="true" />
             </a>
           </div>
           <div className="precio precio--pro aparece">
@@ -162,10 +174,42 @@ export function FichaReducida() {
             </ul>
             <p>Compraventas, importadores y gestorías.</p>
             <p className="pago">
-              Pago: transferencia, Bizum o efectivo. <Pendiente>confirmar formas de pago</Pendiente>
+              Pago por transferencia bancaria, antes de empezar el trabajo.
             </p>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Qué tienes que enviar ---------- */
+const DOCUMENTOS = [
+  { Icono: FileText, t: 'Permiso de circulación extranjero', d: 'Foto de todas las páginas, por las dos caras.' },
+  { Icono: ScanLine, t: 'COC o documentación del fabricante', d: 'Si la tienes. Si no, no pasa nada.' },
+  { Icono: Tag, t: 'Placa del fabricante', d: 'Con el número de bastidor (VIN) y la contraseña de homologación bien legibles.' },
+  { Icono: Camera, t: 'Fotos del vehículo', d: 'Exterior del vehículo.' },
+  { Icono: Link2, t: 'Placa del enganche', d: 'Solo si lleva enganche de remolque.' },
+];
+
+export function QueEnviar() {
+  return (
+    <section id="que-enviar" className="seccion">
+      <div className="contenedor">
+        <p className="antetitulo">Documentación</p>
+        <h2>Qué tienes que <em>enviar</em></h2>
+        <p className="entradilla">
+          Fotos nítidas, completas y sin reflejos. Puedes subirlas en el formulario de pedido o mandarlas por WhatsApp.
+        </p>
+        <ul className="documentos">
+          {DOCUMENTOS.map(({ Icono, t, d }) => (
+            <li key={t} className="documento aparece">
+              <span className="icono-circulo"><Icono size={24} strokeWidth={1.6} aria-hidden="true" /></span>
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -219,45 +263,6 @@ export function ProcesoHomologacion() {
   );
 }
 
-/* ---------- Sobre mí ---------- */
-export function SobreMi() {
-  return (
-    <section id="sobre-mi" className="seccion seccion--secundario">
-      <div className="contenedor sobre-mi">
-        <div className="sobre-mi__foto">
-          {FOTO_ALEJANDRO ? (
-            <img src={FOTO_ALEJANDRO} alt={`${NEGOCIO.titular}, ingeniero técnico industrial`} loading="lazy" />
-          ) : (
-            <div className="foto-hueco">
-              <span aria-hidden="true">AV</span>
-              <Pendiente>foto profesional de Alejandro</Pendiente>
-            </div>
-          )}
-        </div>
-        <div>
-          <p className="antetitulo">Sobre mí</p>
-          <h2>Soy <em>Alejandro</em> Varjas</h2>
-          <p className="entradilla">
-            Ingeniero técnico industrial colegiado en Jaén (nº {NEGOCIO.colegiado}). Antes de dedicarme a esto trabajé
-            en una estación ITV, al otro lado del mostrador: supervisaba las previas de matriculación de vehículos
-            importados y revisaba los proyectos de reforma antes de su inspección. Por eso sé qué mira la ITV y preparo
-            cada documento para que pase a la primera.
-          </p>
-          <p>
-            Trabajo de forma directa: el ingeniero que te contesta al teléfono o al WhatsApp es el mismo que firma tu
-            ficha. Sin intermediarios ni esperas.
-          </p>
-          <ul className="trayectoria">
-            <li><strong>2025</strong> Estación ITV Applus+ Iteuve (Alcobendas): vehículos importados y reformas de importancia.</li>
-            <li><strong>2022–2024</strong> MecUp, Universidad de Jaén: ensayos y validación de faros de automóvil.</li>
-            <li><strong>Formación</strong> Ingeniería Técnica Industrial, especialidad Mecánica, Universidad de Jaén.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ---------- Preguntas frecuentes ---------- */
 export function Preguntas() {
   const schema = {
@@ -280,7 +285,7 @@ export function Preguntas() {
           <details>
             <summary>¿Cómo se paga?</summary>
             <p>
-              Por transferencia, Bizum o efectivo. <Pendiente>confirmar formas de pago</Pendiente>
+              Por transferencia bancaria, antes de empezar. Cuando reviso tu documentación y confirmo que el vehículo es apto, te paso el importe y los datos para la transferencia. En cuanto recibo el pago, empiezo tu ficha.
             </p>
           </details>
         </div>
