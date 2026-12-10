@@ -1,11 +1,12 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import {
-  MessageCircle, Phone, Clock, Send, ShieldCheck, FileText, BadgeCheck,
+  Clock, Send, ShieldCheck, FileText, BadgeCheck,
   Wrench, ClipboardCheck, ArrowRight, Store, Building2, Car, Camera, Tag, ScanLine, Link2,
 } from 'lucide-react';
 import { NEGOCIO, waLink, HERO_VIDEO, FAQ } from '../data/negocio';
 import Pendiente from './Pendiente';
+import IconoWhatsApp from './IconoWhatsApp';
 import { reduceMovimiento } from '../lib/scrollSuave';
 
 /* ---------- Hero ---------- */
@@ -34,7 +35,7 @@ export function Hero() {
         {!HERO_VIDEO.src && (
           <Pendiente>vídeo de fondo del hero (coches reales, en bucle, sin sonido)</Pendiente>
         )}
-        <p className="antetitulo antetitulo--claro hero__anim">Fichas técnicas reducidas · Homologaciones · Jaén</p>
+        <p className="antetitulo antetitulo--claro hero__anim">Fichas técnicas reducidas · Homologaciones · Toda España</p>
         <h1 className="hero__anim">
           ¿Importas coches? Tu <em>ficha reducida</em> en 12 horas
         </h1>
@@ -50,13 +51,13 @@ export function Hero() {
             Pedir mi ficha reducida <ArrowRight size={20} aria-hidden="true" />
           </a>
           <a className="boton boton--grande boton--claro" href={waLink()} target="_blank" rel="noopener">
-            <MessageCircle size={20} aria-hidden="true" /> Por WhatsApp
+            <IconoWhatsApp size={20} /> Por WhatsApp
           </a>
         </div>
         <ul className="hero__datos hero__anim">
           <li><BadgeCheck size={18} aria-hidden="true" /> Firmada por ingeniero colegiado</li>
           <li><Send size={18} aria-hidden="true" /> Enviada a la ITV que elijas</li>
-          <li><Phone size={18} aria-hidden="true" /> <a href={NEGOCIO.telefonoHref}>{NEGOCIO.telefono}</a></li>
+          <li><IconoWhatsApp size={18} /> <a href={waLink()} target="_blank" rel="noopener">{NEGOCIO.telefono}</a></li>
         </ul>
       </div>
     </section>
@@ -135,8 +136,6 @@ export function FichaReducida() {
             </ul>
             <h3><Store size={20} aria-hidden="true" /> Para quién</h3>
             <p>Compraventas, importadores, gestorías y particulares con un vehículo importado de la UE pendiente de matricular.</p>
-            <h3><FileText size={20} aria-hidden="true" /> Ejemplo de ficha</h3>
-            <p><Pendiente>subir un ejemplo de ficha reducida con datos ficticios (PDF)</Pendiente></p>
           </div>
         </div>
 
@@ -244,8 +243,7 @@ export function ProcesoHomologacion() {
           ))}
         </ol>
         <p className="nota">
-          Ámbito: Jaén y provincia; consúltame para el resto de Andalucía.{' '}
-          <Pendiente>confirmar ámbito geográfico de las reformas</Pendiente>
+          <Pendiente>definir la zona en la que se hacen reformas (pueden requerir ver el vehículo)</Pendiente>
         </p>
 
         <div className="taller aparece">

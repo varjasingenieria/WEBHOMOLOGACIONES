@@ -17,7 +17,7 @@ function DatosTitular() {
       <li><strong>NIF:</strong> <Nif /></li>
       <li><strong>Domicilio:</strong> <Domicilio /></li>
       <li><strong>Email:</strong> <a href={`mailto:${NEGOCIO.email}`}>{NEGOCIO.email}</a></li>
-      <li><strong>Teléfono:</strong> {NEGOCIO.telefono}</li>
+      <li><strong>Teléfono / WhatsApp:</strong> {NEGOCIO.telefono}</li>
     </ul>
   );
 }
@@ -35,7 +35,7 @@ function AvisoLegal() {
       <h2>2. Datos profesionales</h2>
       <ul>
         <li><strong>Profesión:</strong> Ingeniero Técnico Industrial, especialidad Mecánica.</li>
-        <li><strong>Título:</strong> expedido por la Universidad de Jaén (España).</li>
+        <li><strong>Título:</strong> expedido en España.</li>
         <li><strong>Colegio profesional:</strong> {NEGOCIO.colegio}.</li>
         <li><strong>Número de colegiado:</strong> {NEGOCIO.colegiado}.</li>
         <li>

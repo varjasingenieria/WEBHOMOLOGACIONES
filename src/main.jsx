@@ -22,11 +22,7 @@ const negocioSchema = {
   description: 'Fichas técnicas reducidas para matricular vehículos importados y proyectos de reforma (homologaciones) de vehículos.',
   telephone: '+34636699032',
   email: NEGOCIO.email,
-  address: { '@type': 'PostalAddress', addressLocality: 'Jaén', addressRegion: 'Andalucía', addressCountry: 'ES' },
-  areaServed: [
-    { '@type': 'Country', name: 'España' },
-    { '@type': 'AdministrativeArea', name: 'Provincia de Jaén' },
-  ],
+  areaServed: { '@type': 'Country', name: 'España' },
   founder: { '@type': 'Person', name: NEGOCIO.titular, jobTitle: 'Ingeniero Técnico Industrial' },
 };
 

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Menu, X, MessageCircle, Phone } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import IconoWhatsApp from './IconoWhatsApp';
 import { NEGOCIO, waLink } from '../data/negocio';
 
 export function BannerBorrador() {
@@ -58,7 +59,7 @@ export function Cabecera({ enInicio = true }) {
 export function WhatsAppFlotante() {
   return (
     <a className="wa-flotante" href={waLink()} target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">
-      <MessageCircle size={28} aria-hidden="true" />
+      <IconoWhatsApp size={30} />
     </a>
   );
 }
@@ -73,17 +74,13 @@ export function Pie() {
           <p>
             {NEGOCIO.titular}
             <br />
-            Ingeniero técnico industrial colegiado nº {NEGOCIO.colegiado}, {NEGOCIO.colegioCorto}
-            <br />
-            {NEGOCIO.ciudad}
+            Ingeniero técnico industrial colegiado nº {NEGOCIO.colegiado}
           </p>
         </div>
         <div>
           <h3>Contacto</h3>
           <p>
-            <a href={NEGOCIO.telefonoHref}><Phone size={15} aria-hidden="true" /> {NEGOCIO.telefono}</a>
-            <br />
-            <a href={waLink()} target="_blank" rel="noopener"><MessageCircle size={15} aria-hidden="true" /> WhatsApp</a>
+            <a href={waLink()} target="_blank" rel="noopener"><IconoWhatsApp size={15} /> {NEGOCIO.telefono}</a>
             <br />
             <a href={`mailto:${NEGOCIO.email}`}>{NEGOCIO.email}</a>
             <br />

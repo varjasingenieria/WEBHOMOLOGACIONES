@@ -7,9 +7,7 @@ export const NEGOCIO = {
   colegiado: '3375',
   colegio: 'Colegio Oficial de Graduados e Ingenieros Técnicos Industriales de Jaén (COITI Jaén)',
   colegioCorto: 'COITI Jaén',
-  ciudad: 'Jaén',
   telefono: '636 699 032',
-  telefonoHref: 'tel:+34636699032',
   email: 'varjasingenieria@gmail.com',
   linkedin: 'https://www.linkedin.com/in/alejandrovarjas',
   // null = pendiente. Se muestran como [PENDIENTE] en la web.

@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
-import { MessageCircle, Phone, Mail, Upload, Clock, ArrowRight, ArrowLeft, FileText, Wrench } from 'lucide-react';
+import { Mail, Upload, Clock, ArrowRight, ArrowLeft, FileText, Wrench } from 'lucide-react';
 import { NEGOCIO, waLink } from '../data/negocio';
 import Pendiente from './Pendiente';
+import IconoWhatsApp from './IconoWhatsApp';
 
 // PENDIENTE: servicio que recibe el pedido (datos + archivos) y lo manda a varjasingenieria@gmail.com.
 // Los documentos tienen datos personales: deben guardarse en un sitio privado y borrarse cuando dejen de hacer falta.
@@ -82,8 +83,7 @@ export default function Pedido() {
             <Pendiente>confirmar horario o compromiso de respuesta</Pendiente>
           </p>
           <ul className="pedido__canales">
-            <li><a href={waLink()} target="_blank" rel="noopener"><MessageCircle aria-hidden="true" /> WhatsApp · {NEGOCIO.telefono}</a></li>
-            <li><a href={NEGOCIO.telefonoHref}><Phone aria-hidden="true" /> Llamar · {NEGOCIO.telefono}</a></li>
+            <li><a href={waLink()} target="_blank" rel="noopener"><IconoWhatsApp size={24} /> WhatsApp · {NEGOCIO.telefono}</a></li>
             <li><a href={`mailto:${NEGOCIO.email}`}><Mail aria-hidden="true" /> {NEGOCIO.email}</a></li>
           </ul>
         </div>
@@ -206,7 +206,7 @@ export default function Pedido() {
                   <option>Taller</option>
                 </select>
               </label>
-              {ficha && <label>Provincia de la ITV<input name="provincia_itv" required placeholder="Ej.: Jaén" /></label>}
+              {ficha && <label>Provincia de la ITV<input name="provincia_itv" required placeholder="Ej.: Madrid" /></label>}
             </div>
             {ficha && <label>Estación ITV (si ya la sabes)<input name="estacion_itv" placeholder="Opcional" /></label>}
             <label>Factura a nombre de empresa: CIF<input name="cif" placeholder="Opcional" /></label>

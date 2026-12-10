@@ -8,12 +8,12 @@ Webs: fichatecnicareducida.online, homologalo.es, fichaexpress.com, homologarfac
 - Guía de «qué tienes que enviar» con cada documento y foto.
 - Pedido por pasos: vehículo → documentación (subida de fotos) → datos → resumen.
 - Garantías junto al precio (correcciones si la ITV pide cambios; si no es apto, no paga). Pendientes de confirmar.
-- Ejemplo de ficha descargable (pendiente: preparar uno con datos ficticios).
 - FAQ sobre la contraseña de homologación (requisito para la ficha reducida).
 
 ## Lo que no hemos copiado
 - Reseñas, número de fichas emitidas y años de experiencia: no tenemos datos reales.
 - Comparativas de precio con la competencia.
+- Ejemplo de ficha descargable: decisión de Alejandro, para no dar ideas a la competencia.
 
 ## Cómo funciona homologalo.es (según su propia web)
 Todo por un bot de WhatsApp: el cliente manda fotos, contrastan los datos con la base de homologaciones del Ministerio de Industria, generan la ficha (unos 70 campos en un coche), el cliente paga con Stripe (Bizum, tarjeta…) y el PDF llega firmado con la firma electrónica cualificada del ingeniero y sello de tiempo, normalmente en menos de 5 minutos. No menciona Claude ni IA. Autocaravanas, camiones, etc. los hace un técnico a mano.
