@@ -8,7 +8,7 @@ import './styles.css';
 import { NEGOCIO } from './data/negocio';
 import { iniciarScrollSuave, reduceMovimiento } from './lib/scrollSuave';
 import { BannerBorrador, Cabecera, Pie, WhatsAppFlotante } from './components/Comun';
-import { Hero, Ventajas, FichaReducida, QueEnviar, ProcesoHomologacion, Herramientas, Preguntas } from './components/Secciones';
+import { Hero, Ventajas, FichaReducida, QueEnviar, ProcesoHomologacion, HomologacionIndividual, Historicos, Herramientas, Preguntas } from './components/Secciones';
 import SelectorReformas from './components/SelectorReformas';
 import Pedido from './components/Pedido';
 
@@ -53,6 +53,8 @@ function App() {
         <QueEnviar />
         <SelectorReformas />
         <ProcesoHomologacion />
+        <HomologacionIndividual />
+        <Historicos />
         <Herramientas />
         <Preguntas />
         <Pedido />

@@ -160,6 +160,7 @@ p { margin: 0 0 1em; }
 }
 .ventaja p { color: var(--texto-suave); }
 .dos-columnas { display: grid; gap: 2.5rem; grid-template-columns: 1.3fr 1fr; align-items: start; margin-top: 1.5rem; }
+@media (max-width: 860px) { .dos-columnas { grid-template-columns: 1fr; gap: 1.8rem; } }
 .caja { background: #fff; border-radius: var(--radio); padding: 1.6rem; box-shadow: var(--sombra); }
 .caja h3 { display: flex; align-items: center; gap: 0.5rem; color: var(--primario); }
 .caja h3:not(:first-child) { margin-top: 1.4rem; }
@@ -261,11 +262,19 @@ p { margin: 0 0 1em; }
 .taller h3 { color: var(--texto); }
 .taller p { color: var(--texto-suave); margin: 0; }
 @media (max-width: 700px) { .taller { grid-template-columns: 1fr; } }
-.plazo-reforma {
-  display: flex; align-items: center; gap: 0.7rem; margin: 2rem 0 0; padding: 1rem 1.3rem; border-radius: 12px;
-  background: var(--secundario-claro); color: var(--texto); width: fit-content; max-width: 100%;
+.datos-reforma { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.datos-reforma li {
+  display: flex; align-items: center; gap: 0.7rem; padding: 1rem 1.3rem; border-radius: 12px;
+  background: var(--secundario-claro); color: var(--texto);
 }
-.plazo-reforma svg { flex: none; color: var(--primario); }
+.datos-reforma svg { flex: none; color: var(--primario); }
+.consultar { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+.casos { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.caso { background: var(--gris); border-radius: var(--radio); padding: 1.5rem; }
+.caso__num { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--primario); color: var(--secundario); font-weight: 800; margin-bottom: 0.9rem; }
+.caso h4 { font-size: 1.05rem; }
+.caso p { color: var(--texto-suave); font-size: 0.95rem; margin: 0; }
+.nota svg { display: inline; vertical-align: -2px; color: var(--primario); }
 
 /* ---------- FAQ ---------- */
 .faq details { border-bottom: 1px solid var(--borde); }

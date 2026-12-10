@@ -123,8 +123,8 @@ export default function Pedido() {
                 <FileText aria-hidden="true" /> <span><strong>Ficha reducida</strong><small>Para matricular un vehículo importado</small></span>
               </label>
               <label className={`opcion ${!ficha ? 'activa' : ''}`}>
-                <input type="radio" name="servicio" value="Reforma" checked={!ficha} onChange={() => setServicio('reforma')} />
-                <Wrench aria-hidden="true" /> <span><strong>Reforma</strong><small>Presupuesto sin compromiso</small></span>
+                <input type="radio" name="servicio" value="Homologación o reforma" checked={!ficha} onChange={() => setServicio('reforma')} />
+                <Wrench aria-hidden="true" /> <span><strong>Homologación o reforma</strong><small>Presupuesto sin compromiso</small></span>
               </label>
             </div>
 
@@ -181,8 +181,8 @@ export default function Pedido() {
                 </label>
                 <label>Marca y modelo<input name="vehiculo" required placeholder="Ej.: Fiat Ducato" /></label>
                 <label>
-                  Reformas que quieres homologar
-                  <textarea name="reformas" rows="3" required defaultValue={prefill?.reformas?.join(', ') ?? ''} placeholder="Ej.: camperización, placa solar y toldo" />
+                  Qué quieres homologar
+                  <textarea name="reformas" rows="3" required defaultValue={prefill?.reformas?.join(', ') ?? ''} placeholder="Ej.: camperización, placa solar y toldo; homologación individual; pasar a histórico" />
                 </label>
               </div>
             )}
@@ -243,14 +243,14 @@ export default function Pedido() {
             <dl className="resumen">
               <dt>Servicio</dt><dd>{resumen.servicio}</dd>
               <dt>Vehículo</dt><dd>{[resumen.categoria || resumen.tipo_vehiculo, resumen.vehiculo].filter(Boolean).join(' · ')}</dd>
-              {!ficha && <><dt>Reformas</dt><dd>{resumen.reformas}</dd></>}
+              {!ficha && <><dt>Qué homologar</dt><dd>{resumen.reformas}</dd></>}
               {ficha && <><dt>Procedencia</dt><dd>{resumen.pais}</dd></>}
               {ficha && <><dt>ITV</dt><dd>{[resumen.estacion_itv, resumen.provincia_itv].filter(Boolean).join(', ')}</dd></>}
               <dt>Contacto</dt><dd>{[resumen.nombre, resumen.telefono, resumen.email].filter(Boolean).join(' · ')}</dd>
               {ficha ? (
                 <><dt>Precio</dt><dd>50 € + IVA (60,50 €) · entrega en 12 h desde el pago</dd></>
               ) : (
-                <><dt>Precio</dt><dd>Te paso presupuesto sin compromiso</dd><dt>Plazo</dt><dd>De 10 a 12 días, según el laboratorio</dd></>
+                <><dt>Precio</dt><dd>Te paso presupuesto sin compromiso</dd><dt>Plazo</dt><dd>Reformas: de 10 a 12 días, según el laboratorio</dd></>
               )}
             </dl>
             <p className="ayuda">

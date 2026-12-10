@@ -2,12 +2,11 @@ import { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import {
   Clock, Send, ShieldCheck, FileText, BadgeCheck,
-  Wrench, ClipboardCheck, ArrowRight, Store, Building2, Car, Camera, Tag, Link2, Disc, CalendarClock, BatteryCharging,
+  Wrench, ClipboardCheck, ArrowRight, Store, Building2, Car, Camera, Tag, Link2, Disc, CalendarClock, BatteryCharging, Globe, Clock3, Landmark,
 } from 'lucide-react';
 import { waLink, HERO_VIDEO, FAQ, COLABORACION } from '../data/negocio';
-import Pendiente from './Pendiente';
 import IconoWhatsApp from './IconoWhatsApp';
-import { reduceMovimiento } from '../lib/scrollSuave';
+import { reduceMovimiento, irA } from '../lib/scrollSuave';
 
 /* ---------- Hero ---------- */
 export function Hero() {
@@ -239,13 +238,16 @@ export function ProcesoHomologacion() {
             </li>
           ))}
         </ol>
-        <p className="plazo-reforma aparece">
-          <CalendarClock size={22} aria-hidden="true" />
-          <span><strong>Plazo: de 10 a 12 días</strong>, según el laboratorio.</span>
-        </p>
-        <p className="nota">
-          <Pendiente>definir la zona en la que se hacen reformas (pueden requerir ver el vehículo)</Pendiente>
-        </p>
+        <ul className="datos-reforma">
+          <li className="aparece">
+            <CalendarClock size={22} aria-hidden="true" />
+            <span><strong>Plazo: de 10 a 12 días</strong>, según el laboratorio.</span>
+          </li>
+          <li className="aparece">
+            <Globe size={22} aria-hidden="true" />
+            <span><strong>En toda España</strong>, sin necesidad de ver el vehículo en persona.</span>
+          </li>
+        </ul>
 
         <div className="taller aparece">
           <Building2 size={32} strokeWidth={1.6} aria-hidden="true" />
@@ -257,6 +259,142 @@ export function ProcesoHomologacion() {
             <IconoWhatsApp size={20} /> Hablemos
           </a>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Botones de consulta (WhatsApp o formulario de pedido) ---------- */
+function Consultar({ mensaje, vehiculo = '', asunto }) {
+  const alFormulario = () => {
+    window.dispatchEvent(new CustomEvent('prefill-reforma', { detail: { vehiculo, reformas: [asunto] } }));
+    irA(document.getElementById('pedir'), -80);
+  };
+  return (
+    <div className="consultar">
+      <a className="boton boton--whatsapp" href={waLink(mensaje)} target="_blank" rel="noopener">
+        <IconoWhatsApp size={20} /> Consultar por WhatsApp
+      </a>
+      <button type="button" className="boton boton--secundario" onClick={alFormulario}>
+        Con el formulario <ArrowRight size={18} aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
+/* ---------- Homologación individual o unitaria ---------- */
+const PASOS_INDIVIDUAL = [
+  { t: 'Cuéntame tu vehículo', d: 'Mándame fotos y la documentación de origen que tengas. Te digo si necesita homologación individual y qué hay que hacer.' },
+  { t: 'Estudio y adaptaciones', d: 'Reviso qué requisitos tiene que cumplir el vehículo y qué adaptaciones necesita para cumplirlos.' },
+  { t: 'Servicio técnico, ITV y matrícula', d: 'Con el informe del servicio técnico se tramita la homologación. Después, el vehículo pasa la ITV y se matricula.' },
+];
+
+export function HomologacionIndividual() {
+  return (
+    <section id="homologacion-individual" className="seccion seccion--gris">
+      <div className="contenedor">
+        <p className="antetitulo">Homologaciones</p>
+        <h2>Homologación <em>individual</em> o unitaria</h2>
+        <div className="dos-columnas">
+          <div>
+            <p className="entradilla">
+              Es la homologación de un vehículo concreto que no tiene una homologación de tipo válida en España ni en la
+              Unión Europea. En lugar de homologar un modelo entero, se comprueba que esa unidad cumple los requisitos
+              técnicos para poder matricularla. Está regulada por el Real Decreto 750/2010.
+            </p>
+            <p>
+              Si tu vehículo viene de otro país de la UE con homologación europea, no la necesitas: te basta con el COC o
+              con la <a href="#ficha-reducida">ficha reducida</a>.
+            </p>
+            <Consultar
+              mensaje="Hola Alejandro, necesito una homologación individual para mi vehículo."
+              asunto="Homologación individual o unitaria"
+            />
+          </div>
+          <div className="caja">
+            <h3><Globe size={20} aria-hidden="true" /> ¿Cuándo se necesita?</h3>
+            <ul className="lista-check">
+              <li>Vehículos importados de fuera de la Unión Europea (Estados Unidos, Japón…)</li>
+              <li>Vehículos de fabricación artesanal</li>
+              <li>Prototipos</li>
+            </ul>
+          </div>
+        </div>
+        <ol className="pasos">
+          {PASOS_INDIVIDUAL.map((p, i) => (
+            <li key={p.t} className="paso aparece">
+              <span className="paso__num">{i + 1}</span>
+              <h4>{p.t}</h4>
+              <div>{p.d}</div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Coches históricos ---------- */
+const CASOS_HISTORICO = [
+  {
+    t: 'Matriculado en España y sin reformas',
+    d: 'Es el caso más sencillo. Escríbeme y te digo si tu coche necesita informe técnico o si puedes hacer el trámite tú mismo.',
+  },
+  {
+    t: 'Matriculado en España y con reformas',
+    d: 'Hace falta un informe técnico que acredite que las reformas son admisibles en un vehículo histórico. El coche conserva su matrícula.',
+  },
+  {
+    t: 'Sin matrícula española',
+    d: 'Importado o dado de baja definitiva. El procedimiento es más largo: además del informe del servicio técnico, hay que acreditar sus características técnicas si no hay documentación del fabricante.',
+  },
+  {
+    t: 'Ya es histórico y quieres reformarlo',
+    d: 'Antes de empezar, conviene saber si la reforma es compatible con mantener la catalogación como histórico. Cuéntame qué quieres hacer.',
+  },
+];
+
+export function Historicos() {
+  return (
+    <section id="historicos" className="seccion">
+      <div className="contenedor">
+        <p className="antetitulo">Homologaciones</p>
+        <h2>Coches <em>históricos</em></h2>
+        <div className="dos-columnas">
+          <div>
+            <p className="entradilla">
+              Un vehículo de más de 30 años puede catalogarse como histórico. Lo que hay que hacer depende de si tiene
+              matrícula española y de si lleva reformas.
+            </p>
+            <p>
+              La catalogación tiene ventajas, como una ITV menos frecuente y, según el ayuntamiento, bonificaciones en el
+              impuesto de circulación.
+            </p>
+            <Consultar
+              mensaje="Hola Alejandro, quiero pasar mi coche a histórico."
+              vehiculo="Coche"
+              asunto="Catalogación como vehículo histórico"
+            />
+          </div>
+          <div className="caja">
+            <h3><Clock3 size={20} aria-hidden="true" /> Requisitos básicos</h3>
+            <ul className="lista-check">
+              <li>Más de 30 años desde su fabricación</li>
+              <li>Conservado en su estado original, o con reformas admisibles en un histórico</li>
+            </ul>
+          </div>
+        </div>
+        <h3 className="subtitulo">Cada caso, <em>un trámite</em></h3>
+        <ul className="casos">
+          {CASOS_HISTORICO.map((c, i) => (
+            <li key={c.t} className="caso aparece">
+              <span className="caso__num">{i + 1}</span>
+              <h4>{c.t}</h4>
+              <p>{c.d}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="nota"><Landmark size={16} aria-hidden="true" /> Te acompaño en todo el trámite hasta que el vehículo queda catalogado.</p>
       </div>
     </section>
   );

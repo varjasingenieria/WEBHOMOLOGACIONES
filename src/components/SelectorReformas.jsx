@@ -5,7 +5,6 @@ import { VEHICULOS } from '../data/reformas';
 import { waLink } from '../data/negocio';
 import SiluetaVehiculo from './SiluetaVehiculo';
 import IconoWhatsApp from './IconoWhatsApp';
-import Pendiente from './Pendiente';
 import { irA, reduceMovimiento } from '../lib/scrollSuave';
 
 export default function SelectorReformas() {
@@ -75,7 +74,6 @@ export default function SelectorReformas() {
             <>
               <div className="reformas__cabecera">
                 <h3>Reformas para tu <em>{vehiculo.nombre.toLowerCase()}</em></h3>
-                <Pendiente>confirmar que se ofrecen todas estas reformas</Pendiente>
               </div>
               <div className="reformas__rejilla">
                 {vehiculo.categorias.map((c) => (

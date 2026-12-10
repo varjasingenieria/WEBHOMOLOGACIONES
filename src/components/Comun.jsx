@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, ChevronDown, Disc, BatteryCharging, Briefcase, Wrench } from 'lucide-react';
+import { Menu, X, ChevronDown, Disc, BatteryCharging, Briefcase, Wrench, Globe, Clock3 } from 'lucide-react';
 import IconoWhatsApp from './IconoWhatsApp';
 import { NEGOCIO, waLink, COLABORACION } from '../data/negocio';
 import { bloquearScroll } from '../lib/scrollSuave';
@@ -24,7 +24,14 @@ export function Logo({ base = '/' }) {
 
 const MENU = [
   { t: 'Ficha reducida', h: '#ficha-reducida' },
-  { t: 'Homologaciones', h: '#homologaciones' },
+  {
+    t: 'Homologaciones',
+    items: [
+      { t: 'Reformas de vehículos', h: '#homologaciones', Icono: Wrench },
+      { t: 'Homologación individual o unitaria', h: '#homologacion-individual', Icono: Globe },
+      { t: 'Coches históricos', h: '#historicos', Icono: Clock3 },
+    ],
+  },
   {
     t: 'Calculadoras',
     items: [
@@ -141,7 +148,7 @@ export function Cabecera({ enInicio = true }) {
                         <Icono size={18} aria-hidden="true" /> {t}
                       </button>
                     ) : (
-                      <a href={h} onClick={cerrarTodo}><Icono size={18} aria-hidden="true" /> {t}</a>
+                      <a href={enlace(h)} onClick={cerrarTodo}><Icono size={18} aria-hidden="true" /> {t}</a>
                     )}
                   </li>
                 ))}

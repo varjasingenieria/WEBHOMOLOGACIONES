@@ -1,6 +1,6 @@
 // Reformas por tipo de vehículo para el selector de homologaciones.
 // Referencia: categorías de homologarfacil.es (consultado el 10/12/2026). Solo nombres genéricos de reformas;
-// los textos son propios. PENDIENTE: que Alejandro confirme que ofrece todas.
+// los textos son propios. Confirmadas por Alejandro.
 
 const SUSPENSION = ['Muelles y amortiguadores', 'Suplementos de suspensión', 'Suspensión neumática', 'Neumáticos y llantas', 'Separadores de rueda'];
 const ESCAPE = ['Escape', 'Colas de escape', 'Catalizador', 'Intercooler', 'Snorkel', 'Cambio de motor'];

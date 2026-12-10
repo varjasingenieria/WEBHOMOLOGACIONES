@@ -10,8 +10,9 @@ En la web, cada hueco aparece en amarillo como `[PENDIENTE: …]`. Para encontra
 - [x] Forma de pago: solo transferencia bancaria, antes de empezar el trabajo (confirmado). El IBAN no se publica en la web.
 - [x] Motos, clásicos y otras categorías: sí.
 - [x] Garantías confirmadas: si la ITV pide cambios en la ficha, se corrigen sin coste; si el vehículo no es apto, se avisa antes y no se paga.
-- [ ] Zona en la que se hacen reformas. La web no debe decir de dónde es Alejandro (decisión suya): solo «toda España» para fichas.
-- [ ] Confirmar que se ofrecen **todas** las reformas del selector de homologaciones (moto, coche, furgoneta, camper y camión), en `src/data/reformas.js`. Las que no se ofrezcan se borran de esa lista.
+- [x] Zona: reformas en toda España, sin ver el vehículo en persona. La web no dice de dónde es Alejandro.
+- [x] Reformas del selector confirmadas por Alejandro (`src/data/reformas.js`).
+- [x] Nuevos servicios en el menú Homologaciones: homologación individual o unitaria y coches históricos (sin precio ni plazo publicados).
 - [x] Plazos: ficha reducida, respuesta en menos de 12 h; reformas, de 10 a 12 días según el laboratorio.
 - [ ] Ficha de Google Business.
 
