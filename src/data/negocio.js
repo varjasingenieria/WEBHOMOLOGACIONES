@@ -17,19 +17,44 @@ export const NEGOCIO = {
 export const waLink = (texto = 'Hola Alejandro, necesito una ficha reducida para…') =>
   `https://wa.me/34636699032?text=${encodeURIComponent(texto)}`;
 
-// Vídeo de fondo del hero. null = todavía no hay archivo (se muestra un fondo y un aviso [PENDIENTE]).
-// Cuando exista: guardar en public/video/hero.mp4 (y un póster en public/video/hero.jpg) y poner las rutas aquí.
-export const HERO_VIDEO = { src: null, poster: null };
+// Vídeo de fondo del hero (1280x720, 30 fps, sin sonido) y su póster.
+export const HERO_VIDEO = { src: '/video/hero.mp4', poster: '/video/hero.jpg' };
+
+// Colaboraciones (menú «Colaboración» de la cabecera).
+export const COLABORACION = {
+  profesionales: {
+    titulo: 'Profesionales',
+    antetitulo: 'Compraventas, importadores y gestorías',
+    h: 'Trabajemos juntos en tus fichas reducidas',
+    texto: [
+      'Si matriculas vehículos importados cada mes, te interesa tener un ingeniero de confianza: me mandas la documentación por WhatsApp y en 12 horas desde el pago tienes la ficha reducida firmada y enviada a la ITV que elijas.',
+      'Para profesionales hay descuentos según el volumen de fichas. Escríbeme y te los cuento.',
+    ],
+    boton: 'Preguntar por los descuentos',
+    mensaje: 'Hola Alejandro, soy profesional y me gustaría trabajar contigo, ¿cuáles son los descuentos por fichas reducidas?',
+  },
+  talleres: {
+    titulo: 'Talleres',
+    antetitulo: 'Talleres de reformas',
+    h: 'Tú haces la reforma, yo me encargo del papeleo',
+    texto: [
+      'Preparo y firmo el proyecto técnico cuando la reforma lo requiere y el certificado de final de obra, para que tu cliente pase la ITV con la reforma legalizada.',
+      'Escríbeme y te paso la ficha de alta de taller colaborador.',
+    ],
+    boton: 'Quiero colaborar',
+    mensaje: 'Hola Alejandro, tengo un taller y me gustaría colaborar contigo en la homologación de reformas.',
+  },
+};
 
 
 export const FAQ = [
   {
     q: '¿Qué documentación necesito para la ficha reducida?',
-    a: 'Foto del permiso de circulación extranjero por las dos caras; el COC o la documentación del fabricante, si la tienes; y fotos del vehículo: exterior, la placa del fabricante con el número de bastidor (VIN) y, si lleva enganche de remolque, la placa del enganche.',
+    a: 'Foto clara del permiso de circulación extranjero por las dos caras; foto de la placa del fabricante; fotos del vehículo (frontal, trasera y los dos laterales); foto de los neumáticos que lleva puestos (si los cuatro son iguales basta con una; si no, una de los delanteros y otra de los traseros) y, si lleva enganche de remolque, foto de la placa del enganche.',
   },
   {
     q: '¿Cuánto tarda?',
-    a: '12 horas desde que recibo la documentación completa y el pago (por transferencia bancaria).',
+    a: 'La ficha reducida, 12 horas desde que recibo la documentación completa y el pago (por transferencia bancaria). Las homologaciones de reformas tienen un plazo de 10 a 12 días, según el laboratorio.',
   },
   {
     q: '¿Vale para cualquier provincia?',
@@ -45,6 +70,18 @@ export const FAQ = [
   },
   {
     q: '¿Necesito la ficha reducida si tengo el COC?',
-    a: 'Normalmente no. Si tienes dudas, escríbeme y lo miramos.',
+    a: 'No. Si tu vehículo tiene el COC (certificado de conformidad europeo), no necesitas ficha reducida para matricularlo. Si tienes dudas, escríbeme y lo miramos.',
+  },
+  {
+    q: '¿Qué es la contraseña de homologación?',
+    a: 'Es el código que identifica un tipo de vehículo o de componente homologado. No es de cada unidad, sino del tipo: todos los vehículos fabricados conforme a ese tipo comparten la misma contraseña. En el vehículo aparece en la placa del fabricante y en su documentación; en los componentes suele ir marcada en la propia pieza, con una «e» o una «E» seguida del número del país que la concedió.',
+  },
+  {
+    q: '¿Qué reformas hay que legalizar?',
+    a: 'Cualquier modificación de un vehículo ya matriculado que cambie sus características (camperización, suspensión, enganche, neumáticos que no son equivalentes, cambio de motor…). Se rige por el Real Decreto 866/2010 y el Manual de Reformas de Vehículos. Según la reforma, hace falta un informe de conformidad o un proyecto técnico, el certificado del taller y pasar la ITV.',
+  },
+  {
+    q: '¿Cambiar la medida de los neumáticos es una reforma?',
+    a: 'Normalmente no, si la nueva medida es equivalente a la de la ficha técnica: diámetro exterior dentro del ±3 % e índice de carga y código de velocidad iguales o superiores. Si no lo es, hay que homologarla como reforma. Puedes comprobarlo con la calculadora de neumáticos equivalentes de esta web.',
   },
 ];

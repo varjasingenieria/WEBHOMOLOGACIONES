@@ -6,18 +6,18 @@ En la web, cada hueco aparece en amarillo como `[PENDIENTE: …]`. Para encontra
 
 - [ ] **NIF y domicilio fiscal** (aviso legal y privacidad). Urgente: sin ellos no se publica. Rellenar en `src/data/negocio.js` (`nif`, `domicilio`).
 - [ ] Dominio definitivo y compra. La marca es **Homologa Vehículos**: valorar un dominio con ese nombre en lugar de mifichareducida.es. Después: `canonical`, Open Graph y `url` en los datos estructurados.
-- [ ] Foto profesional → `public/img/` y `FOTO_ALEJANDRO` en `src/data/negocio.js`.
-- [ ] ¿Se publica el precio de la ficha (50 € + IVA)?
+- [x] Precio publicado: 50 € + IVA (60,50 €). Profesionales: descuentos por WhatsApp, sin tabla en la web.
 - [x] Forma de pago: solo transferencia bancaria, antes de empezar el trabajo (confirmado). El IBAN no se publica en la web.
-- [ ] ¿Motos, clásicos y otras categorías?
+- [x] Motos, clásicos y otras categorías: sí.
+- [x] Garantías confirmadas: si la ITV pide cambios en la ficha, se corrigen sin coste; si el vehículo no es apto, se avisa antes y no se paga.
 - [ ] Zona en la que se hacen reformas. La web no debe decir de dónde es Alejandro (decisión suya): solo «toda España» para fichas.
 - [ ] Confirmar que se ofrecen **todas** las reformas del selector de homologaciones (moto, coche, furgoneta, camper y camión), en `src/data/reformas.js`. Las que no se ofrezcan se borran de esa lista.
-- [ ] Horario o compromiso de respuesta («menos de 12 h»).
+- [x] Plazos: ficha reducida, respuesta en menos de 12 h; reformas, de 10 a 12 días según el laboratorio.
 - [ ] Ficha de Google Business.
 
 ## Material que falta
 
-- [ ] Vídeo de fondo del hero (coches reales, bucle, sin sonido, ligero) → `public/video/hero.mp4` + póster, y rutas en `HERO_VIDEO`.
+- [x] Vídeo de fondo del hero (`public/video/hero.mp4`, 720p sin sonido, y póster `hero.jpg`). Comprobar que la licencia del vídeo permite usarlo en una web comercial.
 - [ ] Logotipo de **Homologa Vehículos** (lo pasará Alejandro). Ahora hay un «HV» provisional hecho con texto, también en el favicon.
 - [ ] Fotos de coches reales.
 

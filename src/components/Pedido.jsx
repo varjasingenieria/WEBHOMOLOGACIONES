@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Mail, Upload, Clock, ArrowRight, ArrowLeft, FileText, Wrench } from 'lucide-react';
+import { Mail, Upload, Clock, CalendarClock, ArrowRight, ArrowLeft, FileText, Wrench } from 'lucide-react';
 import { NEGOCIO, waLink } from '../data/negocio';
 import Pendiente from './Pendiente';
 import IconoWhatsApp from './IconoWhatsApp';
@@ -42,6 +42,7 @@ export default function Pedido() {
   const [paso, setPaso] = useState(0);
   const [servicio, setServicio] = useState('ficha');
   const [enganche, setEnganche] = useState('no');
+  const [ruedasIguales, setRuedasIguales] = useState('si');
   const [resumen, setResumen] = useState({});
   const [aviso, setAviso] = useState('');
   const [prefill, setPrefill] = useState(null);
@@ -90,10 +91,10 @@ export default function Pedido() {
           <p className="antetitulo antetitulo--claro">Pedido</p>
           <h2>Pide tu ficha reducida o el <em>presupuesto</em> de tu reforma</h2>
           <p>Rellena el formulario en unos minutos y sube las fotos. Si lo prefieres, mándalo todo por WhatsApp.</p>
-          <p className="pedido__respuesta">
-            <Clock size={18} aria-hidden="true" /> Te respondo en menos de 12 h.{' '}
-            <Pendiente>confirmar horario o compromiso de respuesta</Pendiente>
-          </p>
+          <ul className="pedido__plazos">
+            <li><Clock size={18} aria-hidden="true" /> <span><strong>Ficha reducida:</strong> te respondo en menos de 12 h.</span></li>
+            <li><CalendarClock size={18} aria-hidden="true" /> <span><strong>Reformas:</strong> plazo de 10 a 12 días, según el laboratorio.</span></li>
+          </ul>
           <ul className="pedido__canales">
             <li><a href={waLink()} target="_blank" rel="noopener"><IconoWhatsApp size={24} /> WhatsApp · {NEGOCIO.telefono}</a></li>
             <li><a href={`mailto:${NEGOCIO.email}`}><Mail aria-hidden="true" /> {NEGOCIO.email}</a></li>
@@ -136,7 +137,9 @@ export default function Pedido() {
                       <option value="" disabled>Elige una opción</option>
                       <option>Turismo (M1)</option>
                       <option>Furgoneta o comercial ligero (N1)</option>
-                      <option>Otro (moto, clásico…)</option>
+                      <option>Moto</option>
+                      <option>Clásico</option>
+                      <option>Otra categoría</option>
                     </select>
                   </label>
                   <label>
@@ -147,13 +150,12 @@ export default function Pedido() {
                     </select>
                   </label>
                 </div>
-                <p className="ayuda">«Otro (moto, clásico…)» <Pendiente>confirmar si se ofrecen motos y clásicos</Pendiente></p>
                 <label>Marca y modelo<input name="vehiculo" required placeholder="Ej.: Volkswagen Golf 2.0 TDI" /></label>
                 <div className="campos-2">
                   <label>
-                    ¿Tienes el COC?
-                    <select name="coc" defaultValue="No">
-                      <option>No</option><option>Sí</option><option>No lo sé</option>
+                    ¿Los cuatro neumáticos son iguales?
+                    <select name="neumaticos_iguales" value={ruedasIguales === 'si' ? 'Sí' : 'No'} onChange={(e) => setRuedasIguales(e.target.value === 'Sí' ? 'si' : 'no')}>
+                      <option>Sí</option><option>No</option>
                     </select>
                   </label>
                   <label>
@@ -191,10 +193,17 @@ export default function Pedido() {
             <legend>Documentación</legend>
             {ficha ? (
               <>
-                <Archivo nombre="permiso" titulo="Permiso de circulación extranjero" ayuda="Todas las páginas, por las dos caras" requerido />
+                <Archivo nombre="permiso" titulo="Permiso de circulación extranjero" ayuda="Foto clara, por las dos caras" requerido />
                 <Archivo nombre="placa" titulo="Placa del fabricante" ayuda="Con el bastidor (VIN) bien legible" requerido />
-                <Archivo nombre="fotos" titulo="Fotos del vehículo" ayuda="Exterior" requerido />
-                <Archivo nombre="coc" titulo="COC o documentación del fabricante" ayuda="Si la tienes" />
+                <Archivo nombre="fotos" titulo="Fotos del vehículo" ayuda="Frontal, trasera y los dos laterales" requerido />
+                {ruedasIguales === 'si' ? (
+                  <Archivo nombre="neumaticos" titulo="Neumáticos" ayuda="Una foto de un neumático, con la medida legible" requerido />
+                ) : (
+                  <>
+                    <Archivo nombre="neumaticos_delanteros" titulo="Neumáticos delanteros" ayuda="Una foto, con la medida legible" requerido />
+                    <Archivo nombre="neumaticos_traseros" titulo="Neumáticos traseros" ayuda="Una foto, con la medida legible" requerido />
+                  </>
+                )}
                 {enganche === 'si' && <Archivo nombre="placa_enganche" titulo="Placa del enganche" ayuda="Foto de la placa del enganche de remolque" requerido />}
               </>
             ) : (
@@ -239,9 +248,9 @@ export default function Pedido() {
               {ficha && <><dt>ITV</dt><dd>{[resumen.estacion_itv, resumen.provincia_itv].filter(Boolean).join(', ')}</dd></>}
               <dt>Contacto</dt><dd>{[resumen.nombre, resumen.telefono, resumen.email].filter(Boolean).join(' · ')}</dd>
               {ficha ? (
-                <><dt>Precio</dt><dd>50 € + IVA (60,50 €) · entrega en 12 h desde el pago <Pendiente>confirmar si se publica el precio</Pendiente></dd></>
+                <><dt>Precio</dt><dd>50 € + IVA (60,50 €) · entrega en 12 h desde el pago</dd></>
               ) : (
-                <><dt>Precio</dt><dd>Te paso presupuesto sin compromiso</dd></>
+                <><dt>Precio</dt><dd>Te paso presupuesto sin compromiso</dd><dt>Plazo</dt><dd>De 10 a 12 días, según el laboratorio</dd></>
               )}
             </dl>
             <p className="ayuda">

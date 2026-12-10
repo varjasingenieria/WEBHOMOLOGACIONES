@@ -25,3 +25,10 @@ export function irA(destino, offset = 0) {
   else if (typeof destino === 'number') window.scrollTo({ top: destino + offset });
   else destino.scrollIntoView({ block: 'start' });
 }
+
+// Para el scroll suave mientras hay un modal abierto (y lo reanuda al cerrarlo).
+export function bloquearScroll(bloquear) {
+  if (!lenis) return;
+  if (bloquear) lenis.stop();
+  else lenis.start();
+}

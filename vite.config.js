@@ -12,6 +12,7 @@ export default defineConfig({
         avisoLegal: resolve(__dirname, 'aviso-legal/index.html'),
         privacidad: resolve(__dirname, 'privacidad/index.html'),
         cookies: resolve(__dirname, 'cookies/index.html'),
+        calculadoras: resolve(__dirname, 'calculadoras/index.html'),
       },
     },
   },

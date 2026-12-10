@@ -22,6 +22,7 @@ src/data/negocio.js       Datos del negocio (teléfono, NIF, foto, vídeo…). L
 src/data/reformas.js      Reformas por tipo de vehículo (selector de homologaciones)
 src/components/           Secciones de la web
 src/legal.jsx             Aviso legal, privacidad y cookies
-public/                   Archivos estáticos (favicon; aquí irán vídeo, fotos y logo)
+src/calculadoras.jsx      Página /calculadoras/: neumáticos equivalentes y consumo camper (src/data/neumaticos.js)
+public/                   Archivos estáticos (favicon, vídeo del hero; aquí irán fotos y logo)
 diseno/ contenido/ assets/ docs/   Material de trabajo
 ```

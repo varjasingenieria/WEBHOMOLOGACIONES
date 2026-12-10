@@ -2,9 +2,9 @@ import { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import {
   Clock, Send, ShieldCheck, FileText, BadgeCheck,
-  Wrench, ClipboardCheck, ArrowRight, Store, Building2, Car, Camera, Tag, ScanLine, Link2,
+  Wrench, ClipboardCheck, ArrowRight, Store, Building2, Car, Camera, Tag, Link2, Disc, CalendarClock, BatteryCharging,
 } from 'lucide-react';
-import { NEGOCIO, waLink, HERO_VIDEO, FAQ } from '../data/negocio';
+import { NEGOCIO, waLink, HERO_VIDEO, FAQ, COLABORACION } from '../data/negocio';
 import Pendiente from './Pendiente';
 import IconoWhatsApp from './IconoWhatsApp';
 import { reduceMovimiento } from '../lib/scrollSuave';
@@ -32,9 +32,6 @@ export function Hero() {
       )}
       <div className="hero__overlay" aria-hidden="true" />
       <div className="contenedor hero__contenido">
-        {!HERO_VIDEO.src && (
-          <Pendiente>vídeo de fondo del hero (coches reales, en bucle, sin sonido)</Pendiente>
-        )}
         <p className="antetitulo antetitulo--claro hero__anim">Fichas técnicas reducidas · Homologaciones · Toda España</p>
         <h1 className="hero__anim">
           ¿Importas coches? Tu <em>ficha reducida</em> en 12 horas
@@ -43,8 +40,7 @@ export function Hero() {
           Firmada por un ingeniero colegiado. Yo mismo la envío a la ITV.
         </p>
         <p className="hero__precio hero__anim">
-          <strong>50 € + IVA</strong> <span>· entrega en 12 h</span>{' '}
-          <Pendiente>confirmar si se publica el precio</Pendiente>
+          <strong>50 € + IVA</strong> <span>· entrega en 12 h</span>
         </p>
         <div className="hero__botones hero__anim">
           <a className="boton boton--grande" href="#pedir">
@@ -96,9 +92,11 @@ const PASOS_FICHA = [
       <>
         Por WhatsApp o email:
         <ul>
-          <li>permiso de circulación extranjero (las dos caras);</li>
-          <li>COC o documentación del fabricante, si la tienes;</li>
-          <li>fotos del vehículo: exterior, placa del fabricante con el bastidor (VIN) y, si lleva enganche de remolque, la placa del enganche.</li>
+          <li>foto clara del permiso de circulación extranjero, por las dos caras;</li>
+          <li>placa del fabricante;</li>
+          <li>fotos del vehículo: frontal, trasera y laterales;</li>
+          <li>foto de los neumáticos que lleva puestos;</li>
+          <li>si lleva enganche de remolque, foto de su placa.</li>
         </ul>
       </>
     ),
@@ -119,7 +117,7 @@ export function FichaReducida() {
             <p className="entradilla">
               La ficha técnica reducida recoge las características técnicas del vehículo: dimensiones, masas, motor,
               neumáticos… Es necesaria para pasar la ITV previa a la matriculación y matricular en España un vehículo
-              importado cuando no tienes el certificado de conformidad europeo (COC) o este no basta.
+              importado que no tiene certificado de conformidad europeo (COC). Si tu vehículo tiene COC, no la necesitas.
             </p>
             <p>
               La redacto y la firmo a partir de la documentación del fabricante y del permiso de circulación de origen.
@@ -130,9 +128,7 @@ export function FichaReducida() {
             <ul className="lista-check">
               <li>Turismos (M1)</li>
               <li>Furgonetas y comerciales ligeros (N1)</li>
-              <li>
-                Motos, clásicos y otras categorías <Pendiente>confirmar si se ofrecen</Pendiente>
-              </li>
+              <li>Motos, clásicos y otras categorías</li>
             </ul>
             <h3><Store size={20} aria-hidden="true" /> Para quién</h3>
             <p>Compraventas, importadores, gestorías y particulares con un vehículo importado de la UE pendiente de matricular.</p>
@@ -155,23 +151,25 @@ export function FichaReducida() {
             <p className="precio__etiqueta">Ficha reducida</p>
             <p className="precio__cifra">50 € <small>+ IVA</small></p>
             <p className="precio__iva">60,50 € IVA incluido</p>
-            <Pendiente>confirmar si se publica el precio</Pendiente>
             <ul className="lista-check garantias">
               <li>Ficha firmada y enviada a la estación ITV que elijas</li>
-              <li>Si la ITV pide cambios en la ficha, se corrigen sin coste <Pendiente>confirmar</Pendiente></li>
-              <li>Si tu vehículo no es apto para ficha reducida, te lo digo antes y no pagas nada <Pendiente>confirmar</Pendiente></li>
+              <li>Si la ITV pide cambios en la ficha, se corrigen sin coste</li>
+              <li>Si tu vehículo no es apto para ficha reducida, te lo digo antes y no pagas nada</li>
             </ul>
             <a className="boton" href="#pedir">
               Pedir mi ficha reducida <ArrowRight size={18} aria-hidden="true" />
             </a>
           </div>
           <div className="precio precio--pro aparece">
-            <p className="precio__etiqueta">Descuento para profesionales</p>
-            <ul className="tabla-descuentos">
-              <li><span>De 10 a 20 fichas al mes</span><strong>−10 %</strong></li>
-              <li><span>Más de 20 fichas al mes</span><strong>−15 %</strong></li>
-            </ul>
-            <p>Compraventas, importadores y gestorías.</p>
+            <p className="precio__etiqueta">¿Eres profesional?</p>
+            <h3 className="precio__titulo">Descuentos por volumen</h3>
+            <p>
+              Compraventas, importadores y gestorías: si haces fichas reducidas cada mes, escríbeme y te cuento los
+              descuentos.
+            </p>
+            <a className="boton boton--whatsapp" href={waLink(COLABORACION.profesionales.mensaje)} target="_blank" rel="noopener">
+              <IconoWhatsApp size={20} /> Preguntar por WhatsApp
+            </a>
             <p className="pago">
               Pago por transferencia bancaria, antes de empezar el trabajo.
             </p>
@@ -184,10 +182,10 @@ export function FichaReducida() {
 
 /* ---------- Qué tienes que enviar ---------- */
 const DOCUMENTOS = [
-  { Icono: FileText, t: 'Permiso de circulación extranjero', d: 'Foto de todas las páginas, por las dos caras.' },
-  { Icono: ScanLine, t: 'COC o documentación del fabricante', d: 'Si la tienes. Si no, no pasa nada.' },
+  { Icono: FileText, t: 'Permiso de circulación extranjero', d: 'Foto clara, por las dos caras.' },
   { Icono: Tag, t: 'Placa del fabricante', d: 'Con el número de bastidor (VIN) y la contraseña de homologación bien legibles.' },
-  { Icono: Camera, t: 'Fotos del vehículo', d: 'Exterior del vehículo.' },
+  { Icono: Camera, t: 'Fotos del vehículo', d: 'Frontal, trasera y los dos laterales.' },
+  { Icono: Disc, t: 'Neumáticos', d: 'Foto de los que lleva puestos, con la medida legible. Si los cuatro son iguales, basta con una; si no, una de los delanteros y otra de los traseros.' },
   { Icono: Link2, t: 'Placa del enganche', d: 'Solo si lleva enganche de remolque.' },
 ];
 
@@ -242,6 +240,10 @@ export function ProcesoHomologacion() {
             </li>
           ))}
         </ol>
+        <p className="plazo-reforma aparece">
+          <CalendarClock size={22} aria-hidden="true" />
+          <span><strong>Plazo: de 10 a 12 días</strong>, según el laboratorio.</span>
+        </p>
         <p className="nota">
           <Pendiente>definir la zona en la que se hacen reformas (pueden requerir ver el vehículo)</Pendiente>
         </p>
@@ -252,9 +254,46 @@ export function ProcesoHomologacion() {
             <h3>¿Eres taller? Trabajemos juntos</h3>
             <p>Tú haces la reforma y yo me encargo del proyecto y de la documentación. Escríbeme y te paso la ficha de alta de taller colaborador.</p>
           </div>
-          <a className="boton boton--secundario" href={waLink('Hola Alejandro, tengo un taller y me interesa colaborar.')} target="_blank" rel="noopener">
-            Hablemos
+          <a className="boton boton--whatsapp" href={waLink(COLABORACION.talleres.mensaje)} target="_blank" rel="noopener">
+            <IconoWhatsApp size={20} /> Hablemos
           </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Calculadoras (enlace a la página) ---------- */
+const HERRAMIENTAS = [
+  {
+    Icono: Disc,
+    t: 'Neumáticos equivalentes',
+    d: '¿Puedes montar otra medida sin homologar? Compara tu neumático con el nuevo: diámetro, índice de carga, código de velocidad y carga por eje.',
+    h: '/calculadoras/#neumaticos',
+  },
+  {
+    Icono: BatteryCharging,
+    t: 'Consumo eléctrico camper',
+    d: 'Suma el consumo de cada equipo de tu furgoneta, a 12 V y a 230 V, y calcula qué batería necesitas.',
+    h: '/calculadoras/#consumo-camper',
+  },
+];
+
+export function Herramientas() {
+  return (
+    <section className="seccion seccion--gris" aria-labelledby="herramientas-t">
+      <div className="contenedor">
+        <p className="antetitulo">Herramientas gratuitas</p>
+        <h2 id="herramientas-t">Calculadoras para tu <em>vehículo</em></h2>
+        <div className="herramientas">
+          {HERRAMIENTAS.map(({ Icono, t, d, h }) => (
+            <a key={t} href={h} className="herramienta aparece">
+              <span className="icono-circulo"><Icono size={26} strokeWidth={1.6} aria-hidden="true" /></span>
+              <h3>{t}</h3>
+              <p>{d}</p>
+              <span className="herramienta__ir">Abrir calculadora <ArrowRight size={18} aria-hidden="true" /></span>
+            </a>
+          ))}
         </div>
       </div>
     </section>
