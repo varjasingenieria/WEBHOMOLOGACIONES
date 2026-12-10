@@ -1,0 +1,160 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import '@fontsource-variable/montserrat';
+import './styles.css';
+import { NEGOCIO } from './data/negocio';
+import { BannerBorrador, Cabecera, Pie, WhatsAppFlotante } from './components/Comun';
+import Pendiente from './components/Pendiente';
+
+const Nif = () => (NEGOCIO.nif ? NEGOCIO.nif : <Pendiente>NIF</Pendiente>);
+const Domicilio = () => (NEGOCIO.domicilio ? NEGOCIO.domicilio : <Pendiente>domicilio fiscal</Pendiente>);
+
+function DatosTitular() {
+  return (
+    <ul>
+      <li><strong>Titular:</strong> {NEGOCIO.titular} (nombre comercial: {NEGOCIO.marca})</li>
+      <li><strong>NIF:</strong> <Nif /></li>
+      <li><strong>Domicilio:</strong> <Domicilio /></li>
+      <li><strong>Email:</strong> <a href={`mailto:${NEGOCIO.email}`}>{NEGOCIO.email}</a></li>
+      <li><strong>Teléfono:</strong> {NEGOCIO.telefono}</li>
+    </ul>
+  );
+}
+
+function AvisoLegal() {
+  return (
+    <>
+      <h1>Aviso legal</h1>
+      <h2>1. Datos identificativos</h2>
+      <p>
+        En cumplimiento de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio
+        Electrónico (LSSI-CE), se informa de los datos del titular de esta web:
+      </p>
+      <DatosTitular />
+      <h2>2. Datos profesionales</h2>
+      <ul>
+        <li><strong>Profesión:</strong> Ingeniero Técnico Industrial, especialidad Mecánica.</li>
+        <li><strong>Título:</strong> expedido por la Universidad de Jaén (España).</li>
+        <li><strong>Colegio profesional:</strong> {NEGOCIO.colegio}.</li>
+        <li><strong>Número de colegiado:</strong> {NEGOCIO.colegiado}.</li>
+        <li>
+          <strong>Normas profesionales aplicables:</strong> las del Colegio, que puede consultar en el propio Colegio.{' '}
+          <Pendiente>añadir enlace a las normas deontológicas / estatutos del COITI Jaén</Pendiente>
+        </li>
+      </ul>
+      <h2>3. Objeto</h2>
+      <p>
+        Esta web informa sobre los servicios de ingeniería del titular: fichas técnicas reducidas para la
+        matriculación de vehículos y proyectos de reforma de vehículos, y permite contactar con él.
+      </p>
+      <h2>4. Condiciones de uso</h2>
+      <p>
+        El acceso a la web es gratuito y supone la aceptación de este aviso legal. El usuario se compromete a hacer un
+        uso adecuado de los contenidos y a no emplearlos para actividades ilícitas.
+      </p>
+      <h2>5. Propiedad intelectual</h2>
+      <p>
+        Los textos, el diseño, el logotipo y demás contenidos de esta web pertenecen al titular, salvo que se indique lo
+        contrario. No se permite su reproducción sin autorización.
+      </p>
+      <h2>6. Responsabilidad</h2>
+      <p>
+        La información de esta web es orientativa. La inspección de los vehículos la realizan las estaciones ITV, por lo
+        que su resultado no depende del titular. El titular no se hace responsable del contenido de las webs externas
+        enlazadas.
+      </p>
+      <h2>7. Legislación aplicable</h2>
+      <p>Este aviso legal se rige por la legislación española.</p>
+    </>
+  );
+}
+
+function Privacidad() {
+  return (
+    <>
+      <h1>Política de privacidad</h1>
+      <h2>1. Responsable del tratamiento</h2>
+      <DatosTitular />
+      <h2>2. Qué datos trato y para qué</h2>
+      <p>Trato los datos que me facilitas por el formulario, WhatsApp, email o teléfono para:</p>
+      <ul>
+        <li>atender tu consulta o tu solicitud de presupuesto;</li>
+        <li>prestarte el servicio contratado (ficha técnica reducida o proyecto de reforma);</li>
+        <li>cumplir las obligaciones legales, como la facturación.</li>
+      </ul>
+      <p>
+        Para hacer la ficha o el proyecto necesito documentos que contienen datos personales, como el permiso de
+        circulación y, en algunos casos, el DNI. Los uso solo para el servicio que me pides y no los publico en ningún
+        sitio.
+      </p>
+      <h2>3. Base legal</h2>
+      <ul>
+        <li>Tu consentimiento, cuando me escribes o envías el formulario.</li>
+        <li>La ejecución del servicio que contratas o las medidas previas a contratarlo, como el presupuesto.</li>
+        <li>El cumplimiento de obligaciones legales (por ejemplo, fiscales).</li>
+      </ul>
+      <h2>4. Cuánto tiempo conservo los datos</h2>
+      <p>
+        Mientras dure la relación y, después, durante los plazos que exige la ley. Los datos de consultas que no acaben en
+        un encargo se eliminan cuando dejan de ser necesarios.{' '}
+        <Pendiente>concretar plazos de conservación</Pendiente>
+      </p>
+      <h2>5. A quién se comunican</h2>
+      <ul>
+        <li>A la estación ITV que elijas, para que revise la documentación de tu vehículo.</li>
+        <li>A las administraciones públicas, cuando lo exija la ley.</li>
+        <li>
+          A los proveedores que dan soporte técnico a la web y al correo, como encargados del tratamiento.{' '}
+          <Pendiente>indicar proveedores (alojamiento web, formulario, correo) y, si están fuera del Espacio Económico Europeo, las garantías de la transferencia</Pendiente>
+        </li>
+      </ul>
+      <h2>6. Tus derechos</h2>
+      <p>
+        Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y
+        portabilidad, y retirar tu consentimiento en cualquier momento, escribiendo a{' '}
+        <a href={`mailto:${NEGOCIO.email}`}>{NEGOCIO.email}</a>. Si crees que no se han respetado tus derechos, puedes
+        reclamar ante la Agencia Española de Protección de Datos (
+        <a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).
+      </p>
+    </>
+  );
+}
+
+function Cookies() {
+  return (
+    <>
+      <h1>Política de cookies</h1>
+      <p>
+        Esta web no utiliza cookies propias ni de terceros con fines analíticos, publicitarios o de seguimiento, y no
+        carga recursos de servidores externos (las fuentes tipográficas se sirven desde la propia web). Por eso no
+        muestra un banner de cookies.
+      </p>
+      <p>
+        Si en el futuro se añade alguna herramienta que use cookies no necesarias (por ejemplo, de analítica), se
+        actualizará esta política y se pedirá tu consentimiento antes de instalarlas, con la opción de rechazarlas.
+      </p>
+      <p>
+        Los enlaces a WhatsApp, LinkedIn o la web de la AEPD te llevan a servicios externos, que tienen sus propias
+        políticas de cookies.
+      </p>
+    </>
+  );
+}
+
+const PAGINAS = { 'aviso-legal': AvisoLegal, privacidad: Privacidad, cookies: Cookies };
+const raiz = document.getElementById('root');
+const Pagina = PAGINAS[raiz.dataset.page];
+
+createRoot(raiz).render(
+  <StrictMode>
+    <BannerBorrador />
+    <Cabecera enInicio={false} />
+    <main className="seccion">
+      <article className="contenedor contenedor--estrecho legal">
+        <Pagina />
+      </article>
+    </main>
+    <Pie />
+    <WhatsAppFlotante />
+  </StrictMode>
+);

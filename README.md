@@ -1,22 +1,27 @@
-# Proyecto: Diseño de la página web
+# Web de VARJAS INGENIERÍA
 
-Repositorio donde guardamos todo el trabajo de la web: diseño, contenido, recursos y código.
+Fichas técnicas reducidas y homologaciones de vehículos. El briefing del negocio (`docs/briefing.md`) se guarda fuera del repositorio mientras sea público. Lo que falta por confirmar, en [`docs/pendientes.md`](docs/pendientes.md).
+
+**Estado: borrador.** Lo marcado en amarillo en la web está pendiente de confirmar. No publicar hasta completarlo.
+
+## Tecnología
+
+Vite + React, GSAP con ScrollTrigger (sección interactiva de reformas), Lenis (scroll suave) y lucide-react (iconos). Fuente Montserrat alojada en la propia web (sin llamadas a Google).
+
+```bash
+npm install
+npm run dev      # desarrollo en http://localhost:5173
+npm run build    # genera la web estática en dist/
+```
 
 ## Estructura
 
 ```
-diseno/        Bocetos, wireframes y referencias visuales
-contenido/     Textos y copys de cada sección
-assets/        Imágenes, fuentes e iconos
-src/           Código de la web (HTML, CSS, JS)
-docs/          Notas, decisiones y planificación
+index.html, aviso-legal/, privacidad/, cookies/   Páginas (HTML de entrada)
+src/data/negocio.js       Datos del negocio (teléfono, NIF, foto, vídeo…). Lo que vale null sale como [PENDIENTE]
+src/data/vehiculos.js     Reformas por tipo de vehículo de la sección interactiva
+src/components/           Secciones de la web
+src/legal.jsx             Aviso legal, privacidad y cookies
+public/                   Archivos estáticos (favicon; aquí irán vídeo, fotos y logo)
+diseno/ contenido/ assets/ docs/   Material de trabajo
 ```
-
-## Estado
-
-- [ ] Definir objetivos y público de la web
-- [ ] Mapa de secciones / páginas
-- [ ] Bocetos y estilo visual (colores, tipografías)
-- [ ] Redacción de contenidos
-- [ ] Maquetación
-- [ ] Publicación
