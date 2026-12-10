@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Mail, Upload, Clock, CalendarClock, ArrowRight, ArrowLeft, FileText, Wrench } from 'lucide-react';
+import { Mail, Upload, Clock, CheckCircle2, CalendarClock, ArrowRight, ArrowLeft, FileText, Wrench } from 'lucide-react';
 import { NEGOCIO, waLink } from '../data/negocio';
+import { enviarPedido } from '../lib/enviarPedido';
 import Pendiente from './Pendiente';
 import IconoWhatsApp from './IconoWhatsApp';
 
-// PENDIENTE: servicio que recibe el pedido (datos + archivos) y lo manda a varjasingenieria@gmail.com.
-// Los documentos tienen datos personales: deben guardarse en un sitio privado y borrarse cuando dejen de hacer falta.
-// Mientras sea null, el formulario no envía nada.
+// Receptor de pedidos: Google Apps Script pegado en la hoja «Encargos online - registro» de Google Drive.
+// Guarda cada pedido en una fila y sus fotos en una subcarpeta de «Encargos online». Instalación: apps-script/LEEME.md
+// Mientras sea null, el formulario no envía nada y avisa de que se use WhatsApp o email.
 const ENDPOINT_PEDIDO = null;
 
 const PAISES = [
@@ -77,10 +78,26 @@ export default function Pedido() {
     form.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const enviar = (e) => {
+  const [estado, setEstado] = useState('editando'); // editando · enviando · enviado · error
+  const [numero, setNumero] = useState('');
+
+  const enviar = async (e) => {
     e.preventDefault();
+    if (estado === 'enviando') return;
     if (!ENDPOINT_PEDIDO) {
       setAviso('El formulario todavía no está conectado. Mientras tanto, envíame la documentación por WhatsApp o email.');
+      return;
+    }
+    setEstado('enviando');
+    try {
+      const r = await enviarPedido(ENDPOINT_PEDIDO, form.current, setAviso);
+      setNumero(r.numero);
+      setEstado('enviado');
+      setAviso('');
+      form.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      setEstado('error');
+      setAviso(`No se ha podido enviar el pedido (${err.message}). Inténtalo de nuevo o mándamelo por WhatsApp.`);
     }
   };
 
@@ -101,9 +118,26 @@ export default function Pedido() {
           </ul>
         </div>
 
-        <form className="formulario" ref={form} onSubmit={enviar} >
+        {estado === 'enviado' && (
+          <div className="formulario formulario--hecho" role="status">
+            <CheckCircle2 size={44} aria-hidden="true" />
+            <h3>Pedido recibido</h3>
+            <p>Tu número de encargo es <strong>{numero}</strong>.</p>
+            <p>
+              {ficha
+                ? 'Reviso la documentación y te respondo en menos de 12 horas con el importe y los datos para la transferencia.'
+                : 'Reviso lo que me has enviado y te escribo con el presupuesto.'}
+            </p>
+            <a className="boton boton--whatsapp" href={waLink(`Hola Alejandro, acabo de enviar el pedido ${numero} por la web.`)} target="_blank" rel="noopener">
+              <IconoWhatsApp size={20} /> Avisar por WhatsApp
+            </a>
+          </div>
+        )}
+        <form className="formulario" ref={form} onSubmit={enviar} hidden={estado === 'enviado'}>
+          {/* Campo trampa para robots: oculto a las personas. */}
+          <input type="text" name="web_url" tabIndex={-1} autoComplete="off" className="trampa" aria-hidden="true" />
           {!ENDPOINT_PEDIDO && (
-            <Pendiente bloque>conectar el envío del pedido (con archivos) a {NEGOCIO.email}</Pendiente>
+            <Pendiente bloque>pegar la URL del receptor de Google (apps-script/LEEME.md) en ENDPOINT_PEDIDO</Pendiente>
           )}
 
           <ol className="progreso" aria-label="Pasos del pedido">
@@ -274,7 +308,9 @@ export default function Pedido() {
                 Siguiente <ArrowRight size={18} aria-hidden="true" />
               </button>
             ) : (
-              <button type="submit" className="boton">Enviar pedido</button>
+              <button type="submit" className="boton" disabled={estado === 'enviando'}>
+                {estado === 'enviando' ? 'Enviando…' : 'Enviar pedido'}
+              </button>
             )}
           </div>
           {aviso && <p className="formulario__aviso" role="status">{aviso}</p>}

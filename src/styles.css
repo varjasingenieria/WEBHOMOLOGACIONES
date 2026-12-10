@@ -529,3 +529,13 @@ p { margin: 0 0 1em; }
   .calc input:not([type='checkbox']), .calc select { padding: 0.6rem 0.5rem; }
   .camper__totales, .camper__resultado { grid-template-columns: 1fr; }
 }
+
+/* ---------- Pedido enviado ---------- */
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.formulario[hidden] { display: none; }
+.formulario--hecho { justify-items: start; text-align: left; }
+.formulario--hecho svg { color: #1a8a4a; }
+.formulario--hecho h3 { font-size: 1.6rem; margin: 0; }
+.formulario--hecho p { margin: 0; color: var(--texto-suave); }
+.formulario .boton:disabled { opacity: 0.7; cursor: progress; transform: none; }
+.formulario__aviso { margin: 0; font-size: 0.9rem; color: var(--texto-suave); }

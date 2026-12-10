@@ -24,7 +24,8 @@ En la web, cada hueco aparece en amarillo como `[PENDIENTE: …]`. Para encontra
 
 ## Técnico y legal
 
-- [ ] Conectar el formulario (con archivos adjuntos) para que llegue a varjasingenieria@gmail.com sin dejar documentos en sitios públicos (`ENDPOINT_PEDIDO` en `src/components/Pedido.jsx`).
+- [ ] Formulario: carpeta «Encargos online» y hoja de registro creadas en Google Drive; falta instalar el script (`apps-script/LEEME.md`) y pegar su URL en `ENDPOINT_PEDIDO` (`src/components/Pedido.jsx`).
+- [ ] Política de privacidad: añadir Google (Drive, Hojas de cálculo y Gmail) como proveedor que guarda los pedidos. Para uso profesional, valorar Google Workspace, que incluye contrato de encargado del tratamiento.
 - [ ] Elegir alojamiento y proveedores, y listarlos en la política de privacidad (encargados del tratamiento y transferencias internacionales).
 - [ ] Plazos concretos de conservación de datos (privacidad).
 - [ ] Enlace a las normas profesionales del COITI Jaén (aviso legal).
