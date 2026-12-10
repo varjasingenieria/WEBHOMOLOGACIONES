@@ -18,11 +18,11 @@ export default function Contacto() {
   };
 
   return (
-    <section id="contacto" className="seccion seccion--verde">
+    <section id="contacto" className="seccion seccion--primario">
       <div className="contenedor contacto">
         <div className="contacto__info">
           <p className="antetitulo antetitulo--claro">Contacto</p>
-          <h2>Pide tu ficha reducida o el presupuesto de tu reforma</h2>
+          <h2>Pide tu ficha reducida o el <em>presupuesto</em> de tu reforma</h2>
           <p>La forma más rápida es WhatsApp: mándame la documentación y me pongo con ello.</p>
           <p className="contacto__respuesta">
             <Clock size={18} aria-hidden="true" /> Te respondo en menos de 12 h.{' '}

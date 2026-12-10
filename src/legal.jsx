@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/montserrat';
+import '@fontsource-variable/inter-tight';
+import '@fontsource/instrument-serif/400-italic.css';
 import './styles.css';
 import { NEGOCIO } from './data/negocio';
 import { BannerBorrador, Cabecera, Pie, WhatsAppFlotante } from './components/Comun';

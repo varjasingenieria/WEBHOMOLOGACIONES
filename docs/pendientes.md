@@ -18,7 +18,7 @@ En la web, cada hueco aparece en amarillo como `[PENDIENTE: …]`. Para encontra
 ## Material que falta
 
 - [ ] Vídeo de fondo del hero (coches reales, bucle, sin sonido, ligero) → `public/video/hero.mp4` + póster, y rutas en `HERO_VIDEO`.
-- [ ] Archivos del logo (carpeta `LOGO`): ahora hay un monograma «AV» provisional hecho con texto.
+- [ ] Archivos del logo (carpeta `LOGO`): ahora hay un monograma «AV» provisional hecho con texto. Ojo: el logo actual es verde #217346 y la web usa la nueva paleta (Dark Teal): decidir si se adapta el logo a la paleta.
 - [ ] Fotos de coches reales.
 
 ## Técnico y legal

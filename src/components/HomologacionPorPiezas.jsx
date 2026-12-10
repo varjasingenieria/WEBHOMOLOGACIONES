@@ -93,7 +93,7 @@ export default function HomologacionPorPiezas() {
         <div className="contenedor piezas__cabecera">
           <div>
             <p className="antetitulo">Homologaciones y reformas</p>
-            <h2 id="piezas-titulo">¿Qué quieres reformar?</h2>
+            <h2 id="piezas-titulo">¿Qué quieres <em>reformar</em>?</h2>
           </div>
           <div className="selector" role="tablist" aria-label="Tipo de vehículo">
             {VEHICULOS.map((v) => {

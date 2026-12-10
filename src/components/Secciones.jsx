@@ -36,9 +36,7 @@ export function Hero() {
         )}
         <p className="antetitulo antetitulo--claro hero__anim">Fichas técnicas reducidas · Homologaciones · Jaén</p>
         <h1 className="hero__anim">
-          ¿Importas coches?
-          <br />
-          <span>Tu ficha reducida en 12 horas</span>
+          ¿Importas coches? Tu <em>ficha reducida</em> en 12 horas
         </h1>
         <p className="hero__sub hero__anim">
           Firmada por un ingeniero colegiado. Yo mismo la envío a la ITV.
@@ -109,7 +107,7 @@ export function FichaReducida() {
     <section id="ficha-reducida" className="seccion seccion--gris">
       <div className="contenedor">
         <p className="antetitulo">Servicio principal</p>
-        <h2>Ficha técnica reducida para matricular tu vehículo importado</h2>
+        <h2>Ficha técnica reducida para <em>matricular</em> tu vehículo importado</h2>
         <div className="dos-columnas">
           <div>
             <p className="entradilla">
@@ -135,7 +133,7 @@ export function FichaReducida() {
           </div>
         </div>
 
-        <h3 className="subtitulo">Cómo trabajo</h3>
+        <h3 className="subtitulo">Cómo <em>trabajo</em></h3>
         <ol className="pasos">
           {PASOS_FICHA.map((p, i) => (
             <li key={p.t} className="paso aparece">
@@ -185,7 +183,7 @@ export function ProcesoHomologacion() {
     <section className="seccion">
       <div className="contenedor">
         <p className="antetitulo">Homologaciones</p>
-        <h2>Legaliza tu reforma en 3 pasos</h2>
+        <h2>Legaliza tu reforma <em>en 3 pasos</em></h2>
         <p className="entradilla">
           Si modificas tu vehículo después de matricularlo, la reforma tiene que legalizarse para pasar la ITV. Según
           el tipo de reforma hace falta un proyecto técnico, un certificado de final de obra firmado por un ingeniero
@@ -224,7 +222,7 @@ export function ProcesoHomologacion() {
 /* ---------- Sobre mí ---------- */
 export function SobreMi() {
   return (
-    <section id="sobre-mi" className="seccion seccion--gris">
+    <section id="sobre-mi" className="seccion seccion--secundario">
       <div className="contenedor sobre-mi">
         <div className="sobre-mi__foto">
           {FOTO_ALEJANDRO ? (
@@ -238,7 +236,7 @@ export function SobreMi() {
         </div>
         <div>
           <p className="antetitulo">Sobre mí</p>
-          <h2>Soy Alejandro Varjas</h2>
+          <h2>Soy <em>Alejandro</em> Varjas</h2>
           <p className="entradilla">
             Ingeniero técnico industrial colegiado en Jaén (nº {NEGOCIO.colegiado}). Antes de dedicarme a esto trabajé
             en una estación ITV, al otro lado del mostrador: supervisaba las previas de matriculación de vehículos
@@ -271,7 +269,7 @@ export function Preguntas() {
     <section id="preguntas" className="seccion">
       <div className="contenedor contenedor--estrecho">
         <p className="antetitulo">Preguntas frecuentes</p>
-        <h2>Lo que más me preguntan</h2>
+        <h2>Lo que más <em>me preguntan</em></h2>
         <div className="faq">
           {FAQ.map((f) => (
             <details key={f.q}>

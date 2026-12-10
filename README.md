@@ -6,7 +6,7 @@ Fichas técnicas reducidas y homologaciones de vehículos. El briefing del negoc
 
 ## Tecnología
 
-Vite + React, GSAP con ScrollTrigger (sección interactiva de reformas), Lenis (scroll suave) y lucide-react (iconos). Fuente Montserrat alojada en la propia web (sin llamadas a Google).
+Vite + React, GSAP con ScrollTrigger (sección interactiva de reformas), Lenis (scroll suave) y lucide-react (iconos). Paleta: Dark Teal #0F4C5C (primario), Soft Apricot #FFDAB9 (secundario), Golden Apricot #E78C3C (acento), Onyx #151615 y Platinum #E9EDF0. Tipografías Inter Tight + Instrument Serif cursiva, alojadas en la propia web (sin llamadas a Google).
 
 ```bash
 npm install
