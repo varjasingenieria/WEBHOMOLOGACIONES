@@ -1,6 +1,7 @@
 # Receptor de pedidos («Encargos online»)
 
-El formulario de la web guarda cada pedido en Google Drive, en la cuenta de Homologa Vehículos:
+El formulario de la web guarda cada pedido en Google Drive, en `VARJAS INGENIERIA › HOMOLOGACIONES › Encargos online`.
+El script guarda siempre en la carpeta donde esté la hoja de registro: si algún día se mueve la carpeta, sigue funcionando.
 
 - **Carpeta `Encargos online`**: una subcarpeta por pedido (`HV-2026-0001 · Nombre · Vehículo`) con sus fotos y PDF.
 - **Hoja `Encargos online - registro`** (dentro de la carpeta): una fila por pedido, con los datos, el número de
