@@ -5,7 +5,9 @@ En la web, cada hueco aparece en amarillo como `[PENDIENTE: …]`. Para encontra
 ## Datos que tiene que confirmar Alejandro (briefing, apartado 14)
 
 - [ ] **NIF y domicilio fiscal** (aviso legal y privacidad). Urgente: sin ellos no se publica. Rellenar en `src/data/negocio.js` (`nif`, `domicilio`).
-- [ ] Dominio definitivo y compra. La marca es **Homologa Vehículos**: valorar un dominio con ese nombre en lugar de mifichareducida.es. Después: `canonical`, Open Graph y `url` en los datos estructurados.
+- [x] Dominio **homologavehiculos.es** comprado y conectado en Vercel (proyecto «homologavehiculo», se publica solo con cada cambio en GitHub). www.homologavehiculos.es es la dirección principal.
+- [ ] Con el dominio ya fijado: `canonical`, Open Graph, sitemap.xml, robots.txt y `url` en los datos estructurados.
+- [ ] Alojamiento: el plan gratuito (Hobby) de Vercel es solo para uso no comercial. Antes de abrir al público, pasar a Vercel Pro o mover a un alojamiento gratuito que admita uso comercial (Netlify, Cloudflare Pages).
 - [x] Precio publicado: 50 € + IVA (60,50 €). Profesionales: descuentos por WhatsApp, sin tabla en la web.
 - [x] Forma de pago: solo transferencia bancaria, antes de empezar el trabajo (confirmado). El IBAN no se publica en la web.
 - [x] Motos, clásicos y otras categorías: sí.
