@@ -1,14 +1,25 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import {
   Clock, Send, ShieldCheck, FileText, BadgeCheck,
   Wrench, ClipboardCheck, ArrowRight, Store, Building2, Car, Camera, Tag, Link2, Disc, CalendarClock, BatteryCharging, Globe, Clock3, Landmark,
 } from 'lucide-react';
-import { waLink, HERO_VIDEO, FAQ, COLABORACION } from '../data/negocio';
+import { waLink, HERO_VIDEO, MEDIA_MOVIL, FAQ, COLABORACION } from '../data/negocio';
 import IconoWhatsApp from './IconoWhatsApp';
 import { reduceMovimiento, irA } from '../lib/scrollSuave';
 
 /* ---------- Hero ---------- */
+function useMedia(consulta) {
+  const [coincide, setCoincide] = useState(() => window.matchMedia(consulta).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(consulta);
+    const alCambiar = () => setCoincide(mq.matches);
+    mq.addEventListener('change', alCambiar);
+    return () => mq.removeEventListener('change', alCambiar);
+  }, [consulta]);
+  return coincide;
+}
+
 export function Hero() {
   const ref = useRef(null);
   useLayoutEffect(() => {
@@ -19,12 +30,15 @@ export function Hero() {
     return () => ctx.revert();
   }, []);
 
-  const conVideo = HERO_VIDEO.src && !reduceMovimiento();
+  const movil = useMedia(MEDIA_MOVIL);
+  const video = movil ? HERO_VIDEO.movil : HERO_VIDEO;
+  const conVideo = video.src && !reduceMovimiento();
   return (
     <section className="hero" ref={ref}>
       {conVideo ? (
-        <video className="hero__video" autoPlay muted loop playsInline preload="metadata" poster={HERO_VIDEO.poster ?? undefined}>
-          <source src={HERO_VIDEO.src} type="video/mp4" />
+        // key: al girar el móvil o cambiar de tamaño, se monta de nuevo con el vídeo que toca.
+        <video key={video.src} className="hero__video" autoPlay muted loop playsInline preload="metadata" poster={video.poster ?? undefined}>
+          <source src={video.src} type="video/mp4" />
         </video>
       ) : (
         <div className="hero__video hero__video--vacio" aria-hidden="true" />

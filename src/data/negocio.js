@@ -17,8 +17,15 @@ export const NEGOCIO = {
 export const waLink = (texto = 'Hola Alejandro, necesito una ficha reducida para…') =>
   `https://wa.me/34636699032?text=${encodeURIComponent(texto)}`;
 
-// Vídeo de fondo del hero (1280x720, 30 fps, sin sonido) y su póster.
-export const HERO_VIDEO = { src: '/video/hero.mp4', poster: '/video/hero.jpg' };
+// Vídeos de fondo del hero (sin sonido) y sus pósteres.
+// Escritorio: horizontal 1280x720. Móvil (pantalla vertical): 720x1280, el coche por fuera y después el volante, en bucle.
+export const HERO_VIDEO = {
+  src: '/video/hero.mp4',
+  poster: '/video/hero.jpg',
+  movil: { src: '/video/hero-movil.mp4', poster: '/video/hero-movil.jpg' },
+};
+// Cuándo se usa el vídeo vertical.
+export const MEDIA_MOVIL = '(orientation: portrait) and (max-width: 1024px)';
 
 // Colaboraciones (menú «Colaboración» de la cabecera).
 export const COLABORACION = {

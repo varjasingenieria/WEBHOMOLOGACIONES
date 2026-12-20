@@ -18,7 +18,7 @@ En la web, cada hueco aparece en amarillo como `[PENDIENTE: …]`. Para encontra
 
 ## Material que falta
 
-- [x] Vídeo de fondo del hero (`public/video/hero.mp4`, 720p sin sonido, y póster `hero.jpg`). Comprobar que la licencia del vídeo permite usarlo en una web comercial.
+- [x] Vídeos de fondo del hero: escritorio `public/video/hero.mp4` (horizontal) y móvil `public/video/hero-movil.mp4` (vertical: coche por fuera y después el volante, en bucle), con sus pósteres. Comprobar que la licencia del vídeo permite usarlo en una web comercial.
 - [ ] Logotipo de **Homologa Vehículos** (lo pasará Alejandro). Ahora hay un «HV» provisional hecho con texto, también en el favicon.
 - [ ] Fotos de coches reales.
 
