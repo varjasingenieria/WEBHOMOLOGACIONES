@@ -69,7 +69,7 @@ export const FAQ = [
   },
   {
     q: '¿Vale para cualquier provincia?',
-    a: 'Sí. La ficha reducida se hace a distancia, por WhatsApp o email, y yo mismo envío la documentación a la estación ITV que elijas. Las reformas también se hacen en toda España, sin necesidad de ver el vehículo en persona.',
+    a: 'Sí. Hago fichas reducidas para cualquier punto de España, y yo mismo envío la documentación a la estación ITV que elijas. Las reformas también se hacen en toda España, sin necesidad de ver el vehículo en persona.',
   },
   {
     q: '¿Qué pasa si mi coche lleva bola de remolque?',

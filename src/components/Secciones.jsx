@@ -77,7 +77,7 @@ const VENTAJAS = [
   { Icono: BadgeCheck, t: 'Firmada por ingeniero colegiado', d: 'Ingeniero técnico industrial colegiado, con firma válida para cualquier estación ITV de España.' },
   { Icono: Clock, t: 'Ficha reducida en 12 horas', d: 'Desde que recibo la documentación completa y el pago.' },
   { Icono: Send, t: 'Yo la envío a la ITV', d: 'Mando la documentación por email a la estación ITV para que la revisen antes. Tú solo llevas el coche.' },
-  { Icono: ShieldCheck, t: '100 % online', d: 'Todo por la web, WhatsApp o email. Sin desplazamientos y desde cualquier provincia.' },
+  { Icono: ShieldCheck, t: 'En toda España', d: 'Pide tu ficha reducida desde cualquier punto de España, por la web, WhatsApp o email.' },
 ];
 
 export function Ventajas() {
