@@ -39,33 +39,70 @@ function AvisoLegal() {
         <li><strong>Colegio profesional:</strong> {NEGOCIO.colegio}.</li>
         <li><strong>Número de colegiado:</strong> {NEGOCIO.colegiado}.</li>
         <li>
-          <strong>Normas profesionales aplicables:</strong> las del Colegio, que puede consultar en el propio Colegio.{' '}
-          <Pendiente>añadir enlace a las normas deontológicas / estatutos del COITI Jaén</Pendiente>
+          <strong>Normas profesionales aplicables:</strong> las del Colegio, que puede consultar en el propio Colegio.
         </li>
       </ul>
-      <h2>3. Objeto</h2>
+      <h2>3. Objeto y legislación</h2>
       <p>
         Esta web informa sobre los servicios de ingeniería del titular: fichas técnicas reducidas para la
-        matriculación de vehículos y proyectos de reforma de vehículos, y permite contactar con él.
+        matriculación de vehículos y proyectos de reforma de vehículos, y permite contactar con él. Se rige por la
+        legislación española y, en particular, por:
       </p>
-      <h2>4. Condiciones de uso</h2>
+      <ul>
+        <li>la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico;</li>
+        <li>el Reglamento (UE) 2016/679, General de Protección de Datos;</li>
+        <li>la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales;</li>
+        <li>el Real Decreto 750/2010, sobre homologación de vehículos;</li>
+        <li>el Real Decreto 866/2010, sobre reformas de vehículos.</li>
+      </ul>
+      <h2>4. Uso y acceso</h2>
       <p>
-        El acceso a la web es gratuito y supone la aceptación de este aviso legal. El usuario se compromete a hacer un
-        uso adecuado de los contenidos y a no emplearlos para actividades ilícitas.
+        El acceso a la web es gratuito e implica la aceptación de este aviso legal. Visitar la web no inicia por sí solo
+        una relación comercial con el titular. El usuario se compromete a usarla de forma adecuada y a no emplear sus
+        contenidos para actividades ilícitas.
       </p>
-      <h2>5. Propiedad intelectual</h2>
+      <h2>5. Propiedad intelectual e industrial</h2>
       <p>
-        Los textos, el diseño, el logotipo y demás contenidos de esta web pertenecen al titular, salvo que se indique lo
-        contrario. No se permite su reproducción sin autorización.
+        Los textos, el diseño, el código, las marcas, las imágenes y demás contenidos de esta web pertenecen al titular
+        o se usan con autorización. No se permite reproducirlos, distribuirlos, comunicarlos ni transformarlos, ni
+        siquiera citando la fuente, sin su consentimiento por escrito.
       </p>
-      <h2>6. Responsabilidad</h2>
+      <h2>6. Reserva de derechos</h2>
+      <p>
+        El titular puede corregir, modificar o eliminar en cualquier momento y sin previo aviso el diseño, los
+        contenidos, los servicios anunciados o las condiciones de uso de la web, así como suspenderla o interrumpirla.
+      </p>
+      <h2>7. Exclusión de garantías y responsabilidad</h2>
       <p>
         La información de esta web es orientativa. La inspección de los vehículos la realizan las estaciones ITV, por lo
-        que su resultado no depende del titular. El titular no se hace responsable del contenido de las webs externas
-        enlazadas.
+        que su resultado no depende del titular. En la medida que permita la ley, el titular no responde de los daños
+        derivados de:
       </p>
-      <h2>7. Legislación aplicable</h2>
-      <p>Este aviso legal se rige por la legislación española.</p>
+      <ul>
+        <li>la falta de disponibilidad o de continuidad de la web;</li>
+        <li>virus u otros programas dañinos, pese a las medidas para evitarlos;</li>
+        <li>el uso negligente o ilícito de la web, o contrario a este aviso legal;</li>
+        <li>errores u omisiones en los contenidos, que se corregirán en cuanto se conozcan.</li>
+      </ul>
+      <p>Nada de lo anterior limita los derechos que la ley reconoce a los consumidores.</p>
+      <h2>8. Enlaces</h2>
+      <p>
+        La web puede incluir enlaces a páginas de terceros, como WhatsApp o LinkedIn. El titular no controla sus
+        contenidos ni responde de ellos. Si tienes conocimiento de que alguno es ilícito o inadecuado, avisa a{' '}
+        <a href={`mailto:${NEGOCIO.email}`}>{NEGOCIO.email}</a> para retirarlo.
+      </p>
+      <p>
+        Se puede enlazar a la página de inicio sin autorización previa. Para cualquier otro enlace hace falta permiso
+        por escrito. No está permitido mostrar la web dentro de marcos (frames), ni dar a entender que el titular
+        respalda la página que enlaza.
+      </p>
+      <h2>9. Legislación aplicable y jurisdicción</h2>
+      <p>
+        Este aviso legal se rige por la legislación española. Si eres consumidor, serán competentes los juzgados y
+        tribunales que señale la ley, como los de tu domicilio. En los demás casos, las partes se someten a los juzgados
+        y tribunales de Jaén.
+      </p>
+      <p>Última versión: 26 de diciembre de 2026.</p>
     </>
   );
 }

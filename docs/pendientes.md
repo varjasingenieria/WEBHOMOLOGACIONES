@@ -35,5 +35,5 @@ En la web, cada hueco aparece en amarillo como `[PENDIENTE: …]`. Para encontra
 - [ ] Política de privacidad: añadir Google (Drive, Hojas de cálculo y Gmail) como proveedor que guarda los pedidos. Para uso profesional, valorar Google Workspace, que incluye contrato de encargado del tratamiento.
 - [ ] Elegir alojamiento y proveedores, y listarlos en la política de privacidad (encargados del tratamiento y transferencias internacionales).
 - [ ] Plazos concretos de conservación de datos (privacidad).
-- [ ] Enlace a las normas profesionales del COITI Jaén (aviso legal).
+- [ ] Opcional: enlace a las normas profesionales del COITI Jaén (el aviso legal ya dice dónde consultarlas).
 - [ ] Al publicar: quitar `noindex` de los HTML y el banner «BORRADOR» (`BannerBorrador` en `src/components/Comun.jsx`).
