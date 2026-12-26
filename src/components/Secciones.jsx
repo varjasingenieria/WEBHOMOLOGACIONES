@@ -77,7 +77,7 @@ const VENTAJAS = [
   { Icono: BadgeCheck, t: 'Firmada por ingeniero colegiado', d: 'Ingeniero técnico industrial colegiado, con firma válida para cualquier estación ITV de España.' },
   { Icono: Clock, t: 'Ficha reducida en 12 horas', d: 'Desde que recibo la documentación completa y el pago.' },
   { Icono: Send, t: 'Yo la envío a la ITV', d: 'Mando la documentación por email a la estación ITV para que la revisen antes. Tú solo llevas el coche.' },
-  { Icono: ShieldCheck, t: '100 % online', d: 'Todo por la web, WhatsApp o email. Sin desplazamientos y desde cualquier provincia.' },
+  { Icono: ShieldCheck, t: 'En toda España', d: 'Pide tu ficha reducida desde cualquier punto de España, por la web, WhatsApp o email.' },
 ];
 
 export function Ventajas() {
@@ -162,7 +162,8 @@ export function FichaReducida() {
           <div className="precio aparece">
             <p className="precio__etiqueta">Ficha reducida</p>
             <p className="precio__cifra">50 € <small>+ IVA</small></p>
-            <p className="precio__iva">60,50 € IVA incluido</p>
+            <p className="precio__iva">60,50 € IVA incluido · entrega en 12 h</p>
+            <p className="precio__iva"><strong>Urgente en 2 h:</strong> 75 € + IVA (90,75 €)</p>
             <ul className="lista-check garantias">
               <li>Ficha firmada y enviada a la estación ITV que elijas</li>
               <li>Si la ITV pide cambios en la ficha, se corrigen sin coste</li>

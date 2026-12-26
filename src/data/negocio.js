@@ -10,8 +10,8 @@ export const NEGOCIO = {
   email: 'varjasingenieria@gmail.com',
   linkedin: 'https://www.linkedin.com/in/alejandrovarjas',
   // null = pendiente. Se muestran como [PENDIENTE] en la web.
-  nif: null,
-  domicilio: null,
+  nif: '77370800L',
+  domicilio: 'Calle Caballero de Gracia, 50, 2.º, 23650 Torredonjimeno (Jaén)',
 };
 
 export const waLink = (texto = 'Hola Alejandro, necesito una ficha reducida para…') =>
@@ -64,8 +64,12 @@ export const FAQ = [
     a: 'La ficha reducida, 12 horas desde que recibo la documentación completa y el pago (por transferencia bancaria). Las homologaciones de reformas tienen un plazo de 10 a 12 días, según el laboratorio.',
   },
   {
+    q: '¿Hay servicio urgente?',
+    a: 'Sí, solo para fichas reducidas: en 2 horas desde que recibo la documentación completa y el pago, con un suplemento de 25 € + IVA. En total, 75 € + IVA (90,75 €). No se ofrece para reformas ni homologaciones.',
+  },
+  {
     q: '¿Vale para cualquier provincia?',
-    a: 'Sí. La ficha reducida se hace a distancia, por WhatsApp o email, y yo mismo envío la documentación a la estación ITV que elijas. Las reformas también se hacen en toda España, sin necesidad de ver el vehículo en persona.',
+    a: 'Sí. Hago fichas reducidas para cualquier punto de España, y yo mismo envío la documentación a la estación ITV que elijas. Las reformas también se hacen en toda España, sin necesidad de ver el vehículo en persona.',
   },
   {
     q: '¿Qué pasa si mi coche lleva bola de remolque?',

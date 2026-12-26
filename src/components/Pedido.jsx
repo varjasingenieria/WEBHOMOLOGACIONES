@@ -48,7 +48,9 @@ export default function Pedido() {
   const [aviso, setAviso] = useState('');
   const [prefill, setPrefill] = useState(null);
   const form = useRef(null);
+  const [urgente, setUrgente] = useState(false);
   const ficha = servicio === 'ficha';
+  // La urgencia viaja dentro de «servicio»: la hoja de Google tiene columnas fijas.
 
   // El selector de reformas puede rellenar el pedido con el vehículo y las reformas marcadas.
   useEffect(() => {
@@ -124,9 +126,11 @@ export default function Pedido() {
             <h3>Pedido recibido</h3>
             <p>Tu número de encargo es <strong>{numero}</strong>.</p>
             <p>
-              {ficha
-                ? 'Reviso la documentación y te respondo en menos de 12 horas con el importe y los datos para la transferencia.'
-                : 'Reviso lo que me has enviado y te escribo con el presupuesto.'}
+              {!ficha
+                ? 'Reviso lo que me has enviado y te escribo con el presupuesto.'
+                : urgente
+                  ? 'Reviso la documentación y te escribo con el importe y los datos para la transferencia. Las 2 horas cuentan desde que tengo la documentación completa y el pago.'
+                  : 'Reviso la documentación y te respondo en menos de 12 horas con el importe y los datos para la transferencia.'}
             </p>
             <a className="boton boton--whatsapp" href={waLink(`Hola Alejandro, acabo de enviar el pedido ${numero} por la web.`)} target="_blank" rel="noopener">
               <IconoWhatsApp size={20} /> Avisar por WhatsApp
@@ -153,7 +157,7 @@ export default function Pedido() {
             <legend>¿Qué necesitas?</legend>
             <div className="opciones">
               <label className={`opcion ${ficha ? 'activa' : ''}`}>
-                <input type="radio" name="servicio" value="Ficha reducida" checked={ficha} onChange={() => setServicio('ficha')} />
+                <input type="radio" name="servicio" value={urgente ? 'Ficha reducida · URGENTE 2 h' : 'Ficha reducida'} checked={ficha} onChange={() => setServicio('ficha')} />
                 <FileText aria-hidden="true" /> <span><strong>Ficha reducida</strong><small>Para matricular un vehículo importado</small></span>
               </label>
               <label className={`opcion ${!ficha ? 'activa' : ''}`}>
@@ -161,6 +165,13 @@ export default function Pedido() {
                 <Wrench aria-hidden="true" /> <span><strong>Homologación o reforma</strong><small>Presupuesto sin compromiso</small></span>
               </label>
             </div>
+
+            {ficha && (
+              <label className="check">
+                <input type="checkbox" checked={urgente} onChange={(e) => setUrgente(e.target.checked)} />
+                <span><strong>Urgente, en 2 horas</strong> desde la documentación completa y el pago: 75 € + IVA (90,75 €).</span>
+              </label>
+            )}
 
             {ficha ? (
               <>
@@ -282,7 +293,14 @@ export default function Pedido() {
               {ficha && <><dt>ITV</dt><dd>{[resumen.estacion_itv, resumen.provincia_itv].filter(Boolean).join(', ')}</dd></>}
               <dt>Contacto</dt><dd>{[resumen.nombre, resumen.telefono, resumen.email].filter(Boolean).join(' · ')}</dd>
               {ficha ? (
-                <><dt>Precio</dt><dd>50 € + IVA (60,50 €) · entrega en 12 h desde el pago</dd></>
+                <>
+                  <dt>Precio</dt>
+                  <dd>
+                    {urgente
+                      ? '75 € + IVA (90,75 €) · URGENTE: entrega en 2 h desde la documentación completa y el pago'
+                      : '50 € + IVA (60,50 €) · entrega en 12 h desde la documentación completa y el pago'}
+                  </dd>
+                </>
               ) : (
                 <><dt>Precio</dt><dd>Te paso presupuesto sin compromiso</dd><dt>Plazo</dt><dd>Reformas: de 10 a 12 días, según el laboratorio</dd></>
               )}

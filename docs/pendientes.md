@@ -4,7 +4,12 @@ En la web, cada hueco aparece en amarillo como `[PENDIENTE: …]`. Para encontra
 
 ## Datos que tiene que confirmar Alejandro (briefing, apartado 14)
 
-- [ ] **NIF y domicilio fiscal** (aviso legal y privacidad). Urgente: sin ellos no se publica. Rellenar en `src/data/negocio.js` (`nif`, `domicilio`).
+- [x] **Domicilio** (aviso legal y privacidad): confirmado y autorizada su publicación, solo en los textos legales.
+- [x] **NIF** (aviso legal y privacidad): añadido por Alejandro en `src/data/negocio.js`.
+- [x] Duplicados de ficha técnica: no se ofrecen (decisión de Alejandro)
+- [x] Servicio urgente (solo fichas reducidas): 2 horas desde la documentación completa y el pago, 75 € + IVA (90,75 €).
+- [x] El suplemento urgente (25 €) es más IVA (confirmado por Alejandro).
+- [ ] Ficha reducida de un técnico competente: confirmar en el BOE (RD 750/2010) si exige revisión física del vehículo y cómo encaja con el trabajo a distancia.
 - [x] Dominio **homologavehiculos.es** comprado y conectado en Vercel (proyecto «homologavehiculo», se publica solo con cada cambio en GitHub). www.homologavehiculos.es es la dirección principal.
 - [ ] Con el dominio ya fijado: `canonical`, Open Graph, sitemap.xml, robots.txt y `url` en los datos estructurados.
 - [ ] Alojamiento: el plan gratuito (Hobby) de Vercel es solo para uso no comercial. Antes de abrir al público, pasar a Vercel Pro o mover a un alojamiento gratuito que admita uso comercial (Netlify, Cloudflare Pages).
@@ -30,5 +35,5 @@ En la web, cada hueco aparece en amarillo como `[PENDIENTE: …]`. Para encontra
 - [ ] Política de privacidad: añadir Google (Drive, Hojas de cálculo y Gmail) como proveedor que guarda los pedidos. Para uso profesional, valorar Google Workspace, que incluye contrato de encargado del tratamiento.
 - [ ] Elegir alojamiento y proveedores, y listarlos en la política de privacidad (encargados del tratamiento y transferencias internacionales).
 - [ ] Plazos concretos de conservación de datos (privacidad).
-- [ ] Enlace a las normas profesionales del COITI Jaén (aviso legal).
+- [ ] Opcional: enlace a las normas profesionales del COITI Jaén (el aviso legal ya dice dónde consultarlas).
 - [ ] Al publicar: quitar `noindex` de los HTML y el banner «BORRADOR» (`BannerBorrador` en `src/components/Comun.jsx`).
