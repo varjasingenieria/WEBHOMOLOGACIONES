@@ -327,6 +327,7 @@ p { margin: 0 0 1em; }
 .progreso li.actual { border-color: var(--acento); color: var(--texto); }
 .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 .opcion { display: flex !important; align-items: center; gap: 0.7rem !important; padding: 1rem; border: 2px solid var(--borde); border-radius: 12px; cursor: pointer; color: var(--primario); }
+.opciones .opcion:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .opcion input { position: absolute; opacity: 0; pointer-events: none; }
 .opcion span { display: grid; color: var(--texto); }
 .opcion small { font-weight: 400; color: var(--texto-suave); }

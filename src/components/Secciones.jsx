@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { waLink, HERO_VIDEO, MEDIA_MOVIL, FAQ, COLABORACION } from '../data/negocio';
 import IconoWhatsApp from './IconoWhatsApp';
+import Pendiente from './Pendiente';
 import { reduceMovimiento, irA } from '../lib/scrollSuave';
 
 /* ---------- Hero ---------- */
@@ -118,6 +119,18 @@ const PASOS_FICHA = [
   { t: 'Pasas la ITV y matriculas', d: 'Llevas el coche a la inspección y matriculas.' },
 ];
 
+// Lleva al formulario de pedido con el servicio ya elegido.
+const elegirServicio = (servicio) => window.dispatchEvent(new CustomEvent('elegir-servicio', { detail: servicio }));
+
+function PrecioUrgente() {
+  return (
+    <>
+      <p className="precio__iva"><strong>Urgente en 2 h:</strong> 75 € + IVA (90,75 €)</p>
+      <Pendiente>horario del servicio urgente</Pendiente>
+    </>
+  );
+}
+
 export function FichaReducida() {
   return (
     <section id="ficha-reducida" className="seccion seccion--gris">
@@ -162,14 +175,29 @@ export function FichaReducida() {
           <div className="precio aparece">
             <p className="precio__etiqueta">Ficha reducida</p>
             <p className="precio__cifra">50 € <small>+ IVA</small></p>
-            <p className="precio__iva">60,50 € IVA incluido</p>
+            <p className="precio__iva">60,50 € IVA incluido · entrega en 12 h</p>
+            <PrecioUrgente />
             <ul className="lista-check garantias">
               <li>Ficha firmada y enviada a la estación ITV que elijas</li>
               <li>Si la ITV pide cambios en la ficha, se corrigen sin coste</li>
               <li>Si tu vehículo no es apto para ficha reducida, te lo digo antes y no pagas nada</li>
             </ul>
-            <a className="boton" href="#pedir">
+            <a className="boton" href="#pedir" onClick={() => elegirServicio('ficha')}>
               Pedir mi ficha reducida <ArrowRight size={18} aria-hidden="true" />
+            </a>
+          </div>
+          <div className="precio aparece">
+            <p className="precio__etiqueta">Duplicado de ficha técnica</p>
+            <p className="precio__cifra">50 € <small>+ IVA</small></p>
+            <p className="precio__iva">60,50 € IVA incluido · entrega en 12 h</p>
+            <PrecioUrgente />
+            <p>
+              Para un vehículo ya matriculado que ha perdido la ficha técnica o la tiene deteriorada. El plazo cuenta
+              desde que recibo la documentación completa y el pago.
+            </p>
+            <Pendiente>documentación necesaria y en qué casos lo emite la ITV o la DGT sin ficha de ingeniero</Pendiente>
+            <a className="boton" href="#pedir" onClick={() => elegirServicio('duplicado')}>
+              Pedir un duplicado <ArrowRight size={18} aria-hidden="true" />
             </a>
           </div>
           <div className="precio precio--pro aparece">
@@ -467,7 +495,7 @@ export function Preguntas() {
           {FAQ.map((f) => (
             <details key={f.q}>
               <summary>{f.q}</summary>
-              <p>{f.a}</p>
+              <p>{f.a}{f.pendiente && <> <Pendiente>{f.pendiente}</Pendiente></>}</p>
             </details>
           ))}
           <details>
