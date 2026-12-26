@@ -64,14 +64,8 @@ export const FAQ = [
     a: 'La ficha reducida, 12 horas desde que recibo la documentación completa y el pago (por transferencia bancaria). Las homologaciones de reformas tienen un plazo de 10 a 12 días, según el laboratorio.',
   },
   {
-    q: '¿Haces duplicados de la ficha técnica perdida o deteriorada?',
-    a: 'Sí, de vehículos ya matriculados. Cuesta lo mismo que la ficha reducida, 50 € + IVA (60,50 €), y el plazo es de 12 horas desde que recibo la documentación completa y el pago.',
-    pendiente: 'documentación necesaria y en qué casos el duplicado lo emite la ITV o la DGT sin ficha de ingeniero',
-  },
-  {
     q: '¿Hay servicio urgente?',
-    a: 'Sí, solo para fichas reducidas y duplicados de ficha técnica: en 2 horas desde que recibo la documentación completa y el pago, con un suplemento de 25 € + IVA. En total, 75 € + IVA (90,75 €). No se ofrece para reformas ni homologaciones.',
-    pendiente: 'horario en que se ofrece el servicio urgente',
+    a: 'Sí, solo para fichas reducidas: en 2 horas desde que recibo la documentación completa y el pago, con un suplemento de 25 € + IVA. En total, 75 € + IVA (90,75 €). No se ofrece para reformas ni homologaciones.',
   },
   {
     q: '¿Vale para cualquier provincia?',

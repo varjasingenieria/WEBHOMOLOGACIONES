@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
-import { Mail, Upload, Clock, CheckCircle2, Copy, CalendarClock, ArrowRight, ArrowLeft, FileText, Wrench } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Mail, Upload, Clock, CheckCircle2, CalendarClock, ArrowRight, ArrowLeft, FileText, Wrench } from 'lucide-react';
 import { NEGOCIO, waLink } from '../data/negocio';
 import { enviarPedido } from '../lib/enviarPedido';
 import Pendiente from './Pendiente';
@@ -50,10 +50,7 @@ export default function Pedido() {
   const form = useRef(null);
   const [urgente, setUrgente] = useState(false);
   const ficha = servicio === 'ficha';
-  const duplicado = servicio === 'duplicado';
-  const conFicha = ficha || duplicado; // ficha reducida o duplicado: los únicos con servicio urgente
   // La urgencia viaja dentro de «servicio»: la hoja de Google tiene columnas fijas.
-  const valorServicio = (nombre) => (urgente ? `${nombre} · URGENTE 2 h` : nombre);
 
   // El selector de reformas puede rellenar el pedido con el vehículo y las reformas marcadas.
   useEffect(() => {
@@ -62,17 +59,8 @@ export default function Pedido() {
       setPaso(0);
       setPrefill({ ...e.detail, n: Date.now() });
     };
-    // Botones de las tarjetas de precio.
-    const alElegir = (e) => {
-      setServicio(e.detail);
-      setPaso(0);
-    };
     window.addEventListener('prefill-reforma', alRecibir);
-    window.addEventListener('elegir-servicio', alElegir);
-    return () => {
-      window.removeEventListener('prefill-reforma', alRecibir);
-      window.removeEventListener('elegir-servicio', alElegir);
-    };
+    return () => window.removeEventListener('prefill-reforma', alRecibir);
   }, []);
 
   const pasoValido = () => {
@@ -138,13 +126,12 @@ export default function Pedido() {
             <h3>Pedido recibido</h3>
             <p>Tu número de encargo es <strong>{numero}</strong>.</p>
             <p>
-              {!conFicha
+              {!ficha
                 ? 'Reviso lo que me has enviado y te escribo con el presupuesto.'
                 : urgente
                   ? 'Reviso la documentación y te escribo con el importe y los datos para la transferencia. Las 2 horas cuentan desde que tengo la documentación completa y el pago.'
                   : 'Reviso la documentación y te respondo en menos de 12 horas con el importe y los datos para la transferencia.'}
             </p>
-            {conFicha && urgente && <p><Pendiente>horario del servicio urgente</Pendiente></p>}
             <a className="boton boton--whatsapp" href={waLink(`Hola Alejandro, acabo de enviar el pedido ${numero} por la web.`)} target="_blank" rel="noopener">
               <IconoWhatsApp size={20} /> Avisar por WhatsApp
             </a>
@@ -170,30 +157,23 @@ export default function Pedido() {
             <legend>¿Qué necesitas?</legend>
             <div className="opciones">
               <label className={`opcion ${ficha ? 'activa' : ''}`}>
-                <input type="radio" name="servicio" value={valorServicio('Ficha reducida')} checked={ficha} onChange={() => setServicio('ficha')} />
+                <input type="radio" name="servicio" value={urgente ? 'Ficha reducida · URGENTE 2 h' : 'Ficha reducida'} checked={ficha} onChange={() => setServicio('ficha')} />
                 <FileText aria-hidden="true" /> <span><strong>Ficha reducida</strong><small>Para matricular un vehículo importado</small></span>
               </label>
-              <label className={`opcion ${duplicado ? 'activa' : ''}`}>
-                <input type="radio" name="servicio" value={valorServicio('Duplicado de ficha técnica')} checked={duplicado} onChange={() => setServicio('duplicado')} />
-                <Copy aria-hidden="true" /> <span><strong>Duplicado de ficha técnica</strong><small>Perdida o deteriorada, vehículo ya matriculado</small></span>
-              </label>
-              <label className={`opcion ${!conFicha ? 'activa' : ''}`}>
-                <input type="radio" name="servicio" value="Homologación o reforma" checked={!conFicha} onChange={() => setServicio('reforma')} />
+              <label className={`opcion ${!ficha ? 'activa' : ''}`}>
+                <input type="radio" name="servicio" value="Homologación o reforma" checked={!ficha} onChange={() => setServicio('reforma')} />
                 <Wrench aria-hidden="true" /> <span><strong>Homologación o reforma</strong><small>Presupuesto sin compromiso</small></span>
               </label>
             </div>
 
-            {conFicha && (
-              <>
-                <label className="check">
-                  <input type="checkbox" checked={urgente} onChange={(e) => setUrgente(e.target.checked)} />
-                  <span><strong>Urgente, en 2 horas</strong> desde la documentación completa y el pago: 75 € + IVA (90,75 €).</span>
-                </label>
-                {urgente && <p><Pendiente>horario del servicio urgente</Pendiente></p>}
-              </>
+            {ficha && (
+              <label className="check">
+                <input type="checkbox" checked={urgente} onChange={(e) => setUrgente(e.target.checked)} />
+                <span><strong>Urgente, en 2 horas</strong> desde la documentación completa y el pago: 75 € + IVA (90,75 €).</span>
+              </label>
             )}
 
-            {conFicha ? (
+            {ficha ? (
               <>
                 <div className="campos-2">
                   <label>
@@ -207,15 +187,13 @@ export default function Pedido() {
                       <option>Otra categoría</option>
                     </select>
                   </label>
-                  {ficha && (
-                    <label>
-                      País de procedencia
-                      <select name="pais" required defaultValue="">
-                        <option value="" disabled>Elige un país</option>
-                        {PAISES.map((p) => <option key={p}>{p}</option>)}
-                      </select>
-                    </label>
-                  )}
+                  <label>
+                    País de procedencia
+                    <select name="pais" required defaultValue="">
+                      <option value="" disabled>Elige un país</option>
+                      {PAISES.map((p) => <option key={p}>{p}</option>)}
+                    </select>
+                  </label>
                 </div>
                 <label>Marca y modelo<input name="vehiculo" required placeholder="Ej.: Volkswagen Golf 2.0 TDI" /></label>
                 <div className="campos-2">
@@ -258,11 +236,9 @@ export default function Pedido() {
           {/* Paso 2 */}
           <fieldset data-paso="1" hidden={paso !== 1}>
             <legend>Documentación</legend>
-            {conFicha ? (
-              // key: al cambiar de servicio, los archivos elegidos no pasan de uno a otro.
-              <Fragment key={servicio}>
-                {duplicado && <Pendiente bloque>confirmar la documentación del duplicado (por ejemplo, si hace falta la ficha deteriorada)</Pendiente>}
-                <Archivo nombre="permiso" titulo={ficha ? 'Permiso de circulación extranjero' : 'Permiso de circulación'} ayuda="Foto clara, por las dos caras" requerido />
+            {ficha ? (
+              <>
+                <Archivo nombre="permiso" titulo="Permiso de circulación extranjero" ayuda="Foto clara, por las dos caras" requerido />
                 <Archivo nombre="placa" titulo="Placa del fabricante" ayuda="Con el bastidor (VIN) bien legible" requerido />
                 <Archivo nombre="fotos" titulo="Fotos del vehículo" ayuda="Frontal, trasera y los dos laterales" requerido />
                 {ruedasIguales === 'si' ? (
@@ -274,7 +250,7 @@ export default function Pedido() {
                   </>
                 )}
                 {enganche === 'si' && <Archivo nombre="placa_enganche" titulo="Placa del enganche" ayuda="Foto de la placa del enganche de remolque" requerido />}
-              </Fragment>
+              </>
             ) : (
               <Archivo nombre="fotos" titulo="Fotos del vehículo y de la reforma" ayuda="Opcional, ayudan a darte un presupuesto más ajustado" />
             )}
@@ -312,16 +288,16 @@ export default function Pedido() {
             <dl className="resumen">
               <dt>Servicio</dt><dd>{resumen.servicio}</dd>
               <dt>Vehículo</dt><dd>{[resumen.categoria || resumen.tipo_vehiculo, resumen.vehiculo].filter(Boolean).join(' · ')}</dd>
-              {!conFicha && <><dt>Qué homologar</dt><dd>{resumen.reformas}</dd></>}
+              {!ficha && <><dt>Qué homologar</dt><dd>{resumen.reformas}</dd></>}
               {ficha && <><dt>Procedencia</dt><dd>{resumen.pais}</dd></>}
               {ficha && <><dt>ITV</dt><dd>{[resumen.estacion_itv, resumen.provincia_itv].filter(Boolean).join(', ')}</dd></>}
               <dt>Contacto</dt><dd>{[resumen.nombre, resumen.telefono, resumen.email].filter(Boolean).join(' · ')}</dd>
-              {conFicha ? (
+              {ficha ? (
                 <>
                   <dt>Precio</dt>
                   <dd>
                     {urgente
-                      ? <>75 € + IVA (90,75 €) · URGENTE: entrega en 2 h desde la documentación completa y el pago <Pendiente>horario del servicio urgente</Pendiente></>
+                      ? '75 € + IVA (90,75 €) · URGENTE: entrega en 2 h desde la documentación completa y el pago'
                       : '50 € + IVA (60,50 €) · entrega en 12 h desde la documentación completa y el pago'}
                   </dd>
                 </>
@@ -330,7 +306,7 @@ export default function Pedido() {
               )}
             </dl>
             <p className="ayuda">
-              Pago por transferencia bancaria. Reviso tu documentación, te confirmo {duplicado ? 'que puedo hacerlo' : 'que el vehículo es apto'} y te
+              Pago por transferencia bancaria. Reviso tu documentación, te confirmo que el vehículo es apto y te
               envío el importe y los datos para la transferencia. Empiezo en cuanto recibo el pago.
             </p>
             <label className="check">
