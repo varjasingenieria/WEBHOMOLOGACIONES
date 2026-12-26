@@ -29,6 +29,20 @@ en el límite de Google (unos 50 MB por pedido).
 Para comprobar que funciona, abre esa URL en el navegador: debe decir «Receptor de pedidos de Homologa Vehículos:
 funcionando».
 
+## Alternativa: proyecto independiente
+
+Si al abrir **Extensiones › Apps Script** desde la hoja da error, el script se puede instalar como proyecto
+independiente. Así está instalado ahora.
+
+1. Entra en [script.google.com](https://script.google.com) con la misma cuenta y crea un **proyecto nuevo**.
+2. Pega el contenido de `apps-script/Codigo.gs`.
+3. En esa copia (no en el repositorio), añade arriba `const ID_HOJA = '…';` con el ID de la hoja de registro (lo que
+   va entre `/d/` y `/edit` en su dirección). No lo subas al repositorio, que es público.
+4. En esa copia, cambia todos los `SpreadsheetApp.getActiveSpreadsheet()` por `SpreadsheetApp.openById(ID_HOJA)`.
+5. Guarda y sigue desde el paso 4 de la instalación.
+
+Al actualizar el script desde `Codigo.gs`, repite los pasos 3 y 4 antes de publicar la nueva versión.
+
 ## Si cambias el script
 
 Después de editar `Codigo.gs`: **Implementar › Gestionar implementaciones › editar (lápiz) › Versión: nueva versión**.

@@ -7,18 +7,19 @@ import '@fontsource/instrument-serif/400-italic.css';
 import './styles.css';
 import { NEGOCIO } from './data/negocio';
 import { iniciarScrollSuave, reduceMovimiento } from './lib/scrollSuave';
-import { BannerBorrador, Cabecera, Pie, WhatsAppFlotante } from './components/Comun';
+import { Cabecera, Pie, WhatsAppFlotante } from './components/Comun';
 import { Hero, Ventajas, FichaReducida, QueEnviar, ProcesoHomologacion, HomologacionIndividual, Historicos, Herramientas, Preguntas } from './components/Secciones';
 import SelectorReformas from './components/SelectorReformas';
 import Pedido from './components/Pedido';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Datos estructurados. PENDIENTE: añadir "url" cuando el dominio esté comprado.
+// Datos estructurados.
 const negocioSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: NEGOCIO.marca,
+  url: 'https://www.homologavehiculos.es/',
   description: 'Fichas técnicas reducidas para matricular vehículos importados y proyectos de reforma (homologaciones) de vehículos.',
   telephone: '+34636699032',
   email: NEGOCIO.email,
@@ -44,7 +45,6 @@ function App() {
 
   return (
     <>
-      <BannerBorrador />
       <Cabecera />
       <main>
         <Hero />

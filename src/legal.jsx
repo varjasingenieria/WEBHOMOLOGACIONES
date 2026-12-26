@@ -4,7 +4,7 @@ import '@fontsource-variable/inter-tight';
 import '@fontsource/instrument-serif/400-italic.css';
 import './styles.css';
 import { NEGOCIO } from './data/negocio';
-import { BannerBorrador, Cabecera, Pie, WhatsAppFlotante } from './components/Comun';
+import { Cabecera, Pie, WhatsAppFlotante } from './components/Comun';
 import Pendiente from './components/Pendiente';
 
 const Nif = () => (NEGOCIO.nif ? NEGOCIO.nif : <Pendiente>NIF</Pendiente>);
@@ -132,20 +132,26 @@ function Privacidad() {
         <li>El cumplimiento de obligaciones legales (por ejemplo, fiscales).</li>
       </ul>
       <h2>4. Cuánto tiempo conservo los datos</h2>
-      <p>
-        Mientras dure la relación y, después, durante los plazos que exige la ley. Los datos de consultas que no acaben en
-        un encargo se eliminan cuando dejan de ser necesarios.{' '}
-        <Pendiente>concretar plazos de conservación</Pendiente>
-      </p>
+      <ul>
+        <li>Consultas y presupuestos que no acaben en un encargo: un año como máximo.</li>
+        <li>Encargos, su documentación y sus facturas: seis años desde que termina el servicio.</li>
+      </ul>
+      <p>Pasados esos plazos, los datos se eliminan, salvo que una ley obligue a conservarlos más tiempo.</p>
       <h2>5. A quién se comunican</h2>
       <ul>
         <li>A la estación ITV que elijas, para que revise la documentación de tu vehículo.</li>
         <li>A las administraciones públicas, cuando lo exija la ley.</li>
         <li>
-          A los proveedores que dan soporte técnico a la web y al correo, como encargados del tratamiento.{' '}
-          <Pendiente>indicar proveedores (alojamiento web, formulario, correo) y, si están fuera del Espacio Económico Europeo, las garantías de la transferencia</Pendiente>
+          A los proveedores que dan soporte técnico, como encargados del tratamiento: Vercel (alojamiento de la web) y
+          Google (recepción del formulario, almacenamiento de los pedidos y correo).
         </li>
+        <li>Si me escribes por WhatsApp, el mensaje lo trata además WhatsApp (Meta) según su propia política.</li>
       </ul>
+      <p>
+        Estos proveedores pueden tratar datos fuera del Espacio Económico Europeo, con las garantías que exige el
+        Reglamento General de Protección de Datos, como el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas
+        contractuales tipo.
+      </p>
       <h2>6. Tus derechos</h2>
       <p>
         Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y
@@ -185,7 +191,6 @@ const Pagina = PAGINAS[raiz.dataset.page];
 
 createRoot(raiz).render(
   <StrictMode>
-    <BannerBorrador />
     <Cabecera enInicio={false} />
     <main className="seccion">
       <article className="contenedor contenedor--estrecho legal">

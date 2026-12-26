@@ -4,7 +4,7 @@ import { Disc, BatteryCharging } from 'lucide-react';
 import '@fontsource-variable/inter-tight';
 import '@fontsource/instrument-serif/400-italic.css';
 import './styles.css';
-import { BannerBorrador, Cabecera, Pie, WhatsAppFlotante } from './components/Comun';
+import { Cabecera, Pie, WhatsAppFlotante } from './components/Comun';
 import CalculadoraNeumaticos from './components/CalculadoraNeumaticos';
 import CalculadoraCamper from './components/CalculadoraCamper';
 
@@ -93,7 +93,6 @@ function Calculadoras() {
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BannerBorrador />
     <Cabecera enInicio={false} />
     <Calculadoras />
     <Pie />
