@@ -10,7 +10,7 @@ export const NEGOCIO = {
   email: 'varjasingenieria@gmail.com',
   linkedin: 'https://www.linkedin.com/in/alejandrovarjas',
   // null = pendiente. Se muestran como [PENDIENTE] en la web.
-  nif: 77370800L,
+  nif: '77370800L',
   domicilio: 'Calle Caballero de Gracia, 50, 2.º, 23650 Torredonjimeno (Jaén)',
 };
 

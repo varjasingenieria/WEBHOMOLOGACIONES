@@ -5,7 +5,7 @@ En la web, cada hueco aparece en amarillo como `[PENDIENTE: …]`. Para encontra
 ## Datos que tiene que confirmar Alejandro (briefing, apartado 14)
 
 - [x] **Domicilio** (aviso legal y privacidad): confirmado y autorizada su publicación, solo en los textos legales.
-- [ ] **NIF** (aviso legal y privacidad). Urgente: sin él no se publica. Rellenar en `src/data/negocio.js` (`nif`).
+- [x] **NIF** (aviso legal y privacidad): añadido por Alejandro en `src/data/negocio.js`.
 - [x] Duplicados de ficha técnica: no se ofrecen (decisión de Alejandro)
 - [x] Servicio urgente (solo fichas reducidas): 2 horas desde la documentación completa y el pago, 75 € + IVA (90,75 €).
 - [x] El suplemento urgente (25 €) es más IVA (confirmado por Alejandro).
