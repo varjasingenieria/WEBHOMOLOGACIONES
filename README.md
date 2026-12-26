@@ -2,7 +2,7 @@
 
 Fichas técnicas reducidas y homologaciones de vehículos. El briefing del negocio (`docs/briefing.md`) se guarda fuera del repositorio mientras sea público. Lo que falta por confirmar, en [`docs/pendientes.md`](docs/pendientes.md).
 
-**Estado: borrador.** Lo marcado en amarillo en la web está pendiente de confirmar. No publicar hasta completarlo.
+**Estado: publicada** en www.homologavehiculos.es. La rama `main` se publica sola en Vercel.
 
 ## Tecnología
 

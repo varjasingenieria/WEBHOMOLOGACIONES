@@ -1,6 +1,6 @@
 # Pendientes antes de publicar
 
-En la web, cada hueco aparece en amarillo como `[PENDIENTE: …]`. Para encontrarlos en el código, busca `PENDIENTE`.
+Si falta un dato, la web lo muestra en amarillo como `[PENDIENTE: …]`.
 
 ## Datos que tiene que confirmar Alejandro (briefing, apartado 14)
 
@@ -11,7 +11,7 @@ En la web, cada hueco aparece en amarillo como `[PENDIENTE: …]`. Para encontra
 - [x] El suplemento urgente (25 €) es más IVA (confirmado por Alejandro).
 - [ ] Ficha reducida de un técnico competente: confirmar en el BOE (RD 750/2010) si exige revisión física del vehículo y cómo encaja con el trabajo a distancia.
 - [x] Dominio **homologavehiculos.es** comprado y conectado en Vercel (proyecto «homologavehiculo», se publica solo con cada cambio en GitHub). www.homologavehiculos.es es la dirección principal.
-- [ ] Con el dominio ya fijado: `canonical`, Open Graph, sitemap.xml, robots.txt y `url` en los datos estructurados.
+- [x] `canonical`, Open Graph, sitemap.xml, robots.txt y `url` en los datos estructurados.
 - [ ] Alojamiento: el plan gratuito (Hobby) de Vercel es solo para uso no comercial. Antes de abrir al público, pasar a Vercel Pro o mover a un alojamiento gratuito que admita uso comercial (Netlify, Cloudflare Pages).
 - [x] Precio publicado: 50 € + IVA (60,50 €). Profesionales: descuentos por WhatsApp, sin tabla en la web.
 - [x] Forma de pago: solo transferencia bancaria, antes de empezar el trabajo (confirmado). El IBAN no se publica en la web.
@@ -31,9 +31,10 @@ En la web, cada hueco aparece en amarillo como `[PENDIENTE: …]`. Para encontra
 
 ## Técnico y legal
 
-- [ ] Formulario: carpeta «Encargos online» y hoja de registro creadas en Google Drive; falta instalar el script (`apps-script/LEEME.md`) y pegar su URL en `ENDPOINT_PEDIDO` (`src/components/Pedido.jsx`).
-- [ ] Política de privacidad: añadir Google (Drive, Hojas de cálculo y Gmail) como proveedor que guarda los pedidos. Para uso profesional, valorar Google Workspace, que incluye contrato de encargado del tratamiento.
-- [ ] Elegir alojamiento y proveedores, y listarlos en la política de privacidad (encargados del tratamiento y transferencias internacionales).
-- [ ] Plazos concretos de conservación de datos (privacidad).
+- [x] Formulario conectado: script instalado como proyecto independiente (`apps-script/LEEME.md`) y su URL en `ENDPOINT_PEDIDO` (`src/components/Pedido.jsx`).
+- [ ] Probar un pedido real desde la web y comprobar la fila, la carpeta y el email de aviso.
+- [x] Política de privacidad: Google y Vercel como proveedores. Para uso profesional, valorar Google Workspace, que incluye contrato de encargado del tratamiento.
+- [x] Proveedores y transferencias internacionales en la política de privacidad.
+- [x] Plazos de conservación: consultas sin encargo 1 año; encargos y facturas 6 años. Borrar a mano las carpetas de Drive cuando venzan.
 - [ ] Opcional: enlace a las normas profesionales del COITI Jaén (el aviso legal ya dice dónde consultarlas).
-- [ ] Al publicar: quitar `noindex` de los HTML y el banner «BORRADOR» (`BannerBorrador` en `src/components/Comun.jsx`).
+- [x] Publicada sin `noindex` ni banner «BORRADOR».

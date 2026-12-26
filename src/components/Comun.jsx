@@ -4,14 +4,6 @@ import IconoWhatsApp from './IconoWhatsApp';
 import { NEGOCIO, waLink, COLABORACION } from '../data/negocio';
 import { bloquearScroll } from '../lib/scrollSuave';
 
-export function BannerBorrador() {
-  return (
-    <div className="banner-borrador" role="note">
-      BORRADOR · Lo marcado en amarillo está pendiente de confirmar. No publicar hasta completarlo.
-    </div>
-  );
-}
-
 export function Logo({ base = '/' }) {
   // PENDIENTE: logotipo provisional hecho con texto. Sustituir por el logo de Homologa Vehículos cuando esté.
   return (

@@ -8,7 +8,7 @@ import IconoWhatsApp from './IconoWhatsApp';
 // Receptor de pedidos: Google Apps Script pegado en la hoja «Encargos online - registro» de Google Drive.
 // Guarda cada pedido en una fila y sus fotos en una subcarpeta de «Encargos online». Instalación: apps-script/LEEME.md
 // Mientras sea null, el formulario no envía nada y avisa de que se use WhatsApp o email.
-const ENDPOINT_PEDIDO = null;
+const ENDPOINT_PEDIDO = 'https://script.google.com/macros/s/AKfycbzhnW1BeyGeWB9l0RbH3TIHhJ4p0sRWunneanFKZ5YHHesqnQqvAlIcjZ6rg1LbtNCt/exec';
 
 const PAISES = [
   'Alemania', 'Austria', 'Bélgica', 'Bulgaria', 'Chequia', 'Chipre', 'Croacia', 'Dinamarca', 'Eslovaquia',
