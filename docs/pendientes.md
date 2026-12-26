@@ -8,7 +8,7 @@ En la web, cada hueco aparece en amarillo como `[PENDIENTE: …]`. Para encontra
 - [ ] **NIF** (aviso legal y privacidad). Urgente: sin él no se publica. Rellenar en `src/data/negocio.js` (`nif`).
 - [x] Duplicados de ficha técnica: no se ofrecen (decisión de Alejandro)
 - [x] Servicio urgente (solo fichas reducidas): 2 horas desde la documentación completa y el pago, 75 € + IVA (90,75 €).
-- [ ] Confirmar que el suplemento urgente (25 €) lleva IVA aparte.
+- [x] El suplemento urgente (25 €) es más IVA (confirmado por Alejandro).
 - [ ] Ficha reducida de un técnico competente: confirmar en el BOE (RD 750/2010) si exige revisión física del vehículo y cómo encaja con el trabajo a distancia.
 - [x] Dominio **homologavehiculos.es** comprado y conectado en Vercel (proyecto «homologavehiculo», se publica solo con cada cambio en GitHub). www.homologavehiculos.es es la dirección principal.
 - [ ] Con el dominio ya fijado: `canonical`, Open Graph, sitemap.xml, robots.txt y `url` en los datos estructurados.
